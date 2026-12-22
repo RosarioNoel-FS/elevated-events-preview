@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>JM Elevated Events | Event styling, balloons, draping and proposals in NYC &amp; NJ</title>
+<meta name="description" content="JM Elevated Events by Jisselle: event styling, balloon garlands, drapery backdrops, romantic room decor, proposals and bartending across NYC and NJ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root { --cream:#f7f0e9; --blush:#ecdcd1; --ink:#4f3a2e; --soft:#8d7464; --line:#d9c6b8; --wine:#2b0e13; --gold:#d6a865;
+  --bg:var(--cream); --fg:var(--ink); --mute:var(--soft); --rule:var(--line);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif; --script:'Mrs Saint Delafield',cursive; }
+* { box-sizing:border-box; margin:0; }
+html { scroll-behavior:smooth; scroll-padding-top:72px; }
+body { font:300 18px/1.65 var(--sans); background:var(--bg); color:var(--fg); transition:background .9s ease, color .9s ease; overflow-x:hidden; }
+body.dusk { --bg:var(--wine); --fg:#f4e7da; --mute:#cfae9c; --rule:#5b2a2f; }
+img, video { display:block; width:100%; height:100%; object-fit:cover; }
+a { color:inherit; }
+h1, h2, h3 { font-family:var(--serif); font-weight:300; line-height:1.08; letter-spacing:.01em; }
+h2 { font-size:clamp(2.3rem,5.4vw,4.2rem); }
+h2 em, h1 em { font:400 1.35em/0.7 var(--script); letter-spacing:0; padding:0 .08em; }
+section { padding:clamp(72px,11vw,150px) clamp(20px,5vw,72px); max-width:1320px; margin:auto; }
+.lede { max-width:34em; color:var(--mute); margin-top:1.1rem; }
+.btn { display:inline-block; padding:.95em 2em; border:1px solid var(--fg); border-radius:99px; font:400 .8rem var(--sans); letter-spacing:.2em; text-transform:uppercase; text-decoration:none; background:var(--fg); color:var(--bg); cursor:pointer; transition:transform .3s, background .3s, color .3s; }
+.btn.ghost { background:none; color:var(--fg); }
+.btn:hover { transform:translateY(-2px); }
+:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+.arch { position:relative; border-radius:999px 999px 0 0; overflow:hidden; background:var(--blush); }
+.ph { position:absolute; z-index:3; left:8px; bottom:8px; background:#ffe45c; color:#222; font:500 11px/1.3 var(--sans); padding:4px 8px; border-radius:4px; max-width:90%; }
+
+/* things rise in once they are on screen; --i staggers siblings */
+.rise { opacity:0; transform:translateY(34px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--i,0) * 110ms); }
+.in .rise, .rise.in { opacity:1; transform:none; }
+
+/* opening: two satin panels part once per visit */
+.curtain { position:fixed; inset:0; z-index:60; display:flex; pointer-events:none; }
+.curtain i { flex:1; transition:transform 1.8s cubic-bezier(.75,0,.2,1);
+  background:linear-gradient(180deg,rgba(79,58,46,.16),transparent 22%,transparent 80%,rgba(79,58,46,.2)),
+    repeating-linear-gradient(90deg,#e6d5c7 0,#fbf6f0 4.5%,#eaddd1 8%,#fffaf5 11%,#dfccbd 15%,#f6ede4 19%); }
+.curtain i + i { transform-origin:right; box-shadow:inset 14px 0 30px -12px rgba(79,58,46,.35); }
+.curtain b { position:absolute; inset:0; display:grid; place-content:center; text-align:center; font:300 clamp(1.6rem,5vw,3rem) var(--serif); letter-spacing:.42em; color:var(--ink); transition:opacity .6s; }
+.curtain b small { display:block; font:400 .32em var(--sans); letter-spacing:.7em; margin-top:.8em; }
+.open .curtain i:first-child { transform:translateX(-102%) skewX(5deg); }
+.open .curtain i + i { transform:translateX(102%) skewX(-5deg); }
+.open .curtain b { opacity:0; }
+
+header { position:fixed; inset:0 0 auto; z-index:40; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px clamp(20px,5vw,72px); transition:padding .4s, background .4s, box-shadow .4s; }
+.past header { padding-block:10px; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--rule); }
+.logo { font:400 1.05rem var(--serif); letter-spacing:.34em; text-decoration:none; white-space:nowrap; }
+.logo b { font-weight:300; font-size:1.5em; letter-spacing:.02em; margin-right:.5em; }
+nav { display:flex; gap:clamp(14px,2.4vw,34px); align-items:center; font:400 .74rem var(--sans); letter-spacing:.18em; text-transform:uppercase; }
+nav a { text-decoration:none; }
+nav a:not(.btn):hover { color:var(--mute); }
+nav .btn { padding:.7em 1.5em; }
+
+#hero { display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(24px,5vw,80px); align-items:center; min-height:100svh; padding-top:120px; padding-bottom:60px; }
+h1 { font-size:clamp(2.7rem,6.3vw,5.4rem); }
+#hero .lede { margin-top:2.2rem; }
+#hero .row { display:flex; flex-wrap:wrap; gap:14px; margin-top:2.2rem; }
+.trio { display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:clamp(8px,1.4vw,18px); align-items:end; }
+.trio .arch { aspect-ratio:9/17; box-shadow:0 30px 60px -30px rgba(79,58,46,.45); }
+.trio .arch:nth-child(2) { aspect-ratio:9/18; }
+.trio .arch:nth-child(odd) { margin-bottom:clamp(20px,4vw,60px); }
+.where { margin-top:2.4rem; font:400 .74rem var(--sans); letter-spacing:.3em; text-transform:uppercase; color:var(--mute); }
+
+/* the belief line lights word by word once it is on screen */
+#belief { text-align:center; max-width:1000px; }
+#belief p { font:300 clamp(1.9rem,4.6vw,3.6rem)/1.2 var(--serif); }
+#belief span { opacity:.16; transition:opacity .7s ease; transition-delay:calc(var(--i) * 95ms); }
+#belief.go span { opacity:1; }
+
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(18px,2.6vw,36px) clamp(12px,2vw,28px); margin-top:clamp(36px,5vw,64px); }
+.cards li { list-style:none; position:relative; }
+.cards .arch { aspect-ratio:3/4; }
+.cards img { transition:transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.cards li:hover img { transform:scale(1.07); }
+.cards h3 { font-size:1.55rem; margin-top:.9rem; }
+.cards p { font-size:.92rem; color:var(--mute); line-height:1.5; margin-top:.3rem; }
+.cards .more { display:grid; place-content:center; text-align:center; border:1px solid var(--rule); border-radius:999px 999px 0 0; padding:24px; gap:14px; }
+.cards .more a { font:400 .76rem var(--sans); letter-spacing:.2em; text-transform:uppercase; }
+
+/* the work: one big card at a time, swipe or use the arrows */
+#work { max-width:none; padding-inline:0; }
+#work > div { max-width:1320px; margin:auto; padding-inline:clamp(20px,5vw,72px); display:flex; justify-content:space-between; align-items:end; gap:20px; }
+.arrows button { width:52px; height:52px; border-radius:50%; border:1px solid var(--fg); background:none; color:var(--fg); font-size:1.1rem; cursor:pointer; }
+.arrows button:hover { background:var(--fg); color:var(--bg); }
+.rail { display:flex; gap:clamp(14px,2.5vw,34px); overflow-x:auto; scroll-snap-type:x mandatory; padding:clamp(30px,4vw,56px) max(20px,calc(50vw - 220px)); scrollbar-width:none; }
+.rail::-webkit-scrollbar { display:none; }
+.rail figure { flex:0 0 min(76vw,440px); scroll-snap-align:center; transform:scale(.9); opacity:.55; transition:transform .7s cubic-bezier(.2,.7,.2,1), opacity .7s; }
+.rail figure.on { transform:none; opacity:1; }
+.rail .shot { aspect-ratio:4/5; border-radius:6px; overflow:hidden; }
+.rail figcaption { margin-top:1rem; font:300 1.7rem/1.1 var(--serif); }
+.rail figcaption small { display:block; font:400 .72rem var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--mute); margin-top:.5em; }
+
+#romance { display:grid; grid-template-columns:.8fr 1fr; gap:clamp(28px,6vw,96px); align-items:center; }
+#romance .arch { aspect-ratio:9/15; position:relative; box-shadow:0 0 120px -20px rgba(214,168,101,.45); }
+#romance ul { margin-top:2rem; padding:0; border-top:1px solid var(--rule); }
+#romance li { list-style:none; padding:.85em 0; border-bottom:1px solid var(--rule); font:300 1.5rem var(--serif); display:flex; justify-content:space-between; gap:16px; }
+#romance li span { font:300 .9rem/1.5 var(--sans); color:var(--mute); text-align:right; max-width:17em; }
+#romance .btn { margin-top:2.2rem; }
+.glow { position:absolute; inset:0; background:radial-gradient(60% 40% at 50% 70%,rgba(255,190,110,.28),transparent 70%); mix-blend-mode:screen; animation:flick 3.4s ease-in-out infinite; }
+@keyframes flick { 0%,100% { opacity:.55 } 40% { opacity:1 } 62% { opacity:.7 } }
+
+/* Style your moment */
+#style { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,80px); align-items:center; }
+.stage { background:linear-gradient(180deg,#fffaf5,var(--blush)); border-radius:12px; padding:clamp(10px,2vw,24px); position:sticky; top:90px; }
+.stage svg { display:block; width:100%; height:auto; }
+.stage svg * { transition:fill .6s ease; }
+.pop { transform-box:fill-box; transform-origin:center; animation:pop .6s cubic-bezier(.3,1.5,.5,1) backwards; animation-delay:calc(var(--i) * 16ms); }
+@keyframes pop { from { transform:scale(0) } }
+.flame { transform-box:fill-box; transform-origin:50% 100%; animation:flame 1.3s ease-in-out infinite alternate; }
+@keyframes flame { to { transform:scale(.85,1.15) rotate(3deg) } }
+fieldset { border:0; padding:0; margin-top:1.9rem; }
+legend { font:400 .74rem var(--sans); letter-spacing:.24em; text-transform:uppercase; color:var(--mute); margin-bottom:.8rem; padding:0; }
+.chips { display:flex; flex-wrap:wrap; gap:10px; }
+.chips button { font:300 1rem var(--sans); padding:.55em 1.1em; border:1px solid var(--rule); border-radius:99px; background:none; color:var(--fg); cursor:pointer; display:flex; align-items:center; gap:.6em; transition:background .3s, color .3s, border-color .3s; }
+.chips button[aria-pressed=true] { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+.chips i { display:inline-flex; }
+.chips i b { width:14px; height:14px; border-radius:50%; margin-left:-4px; border:1px solid rgba(0,0,0,.12); }
+#look { margin-top:1.9rem; padding-top:1.3rem; border-top:1px solid var(--rule); font:300 1.35rem/1.3 var(--serif); }
+#style .btn { margin-top:1.3rem; }
+
+.why { margin-top:clamp(30px,5vw,60px); border-top:1px solid var(--rule); }
+.why div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:24px; align-items:baseline; padding:1.4em 0; border-bottom:1px solid var(--rule); }
+.why dt { font:400 clamp(1.25rem,2.4vw,1.9rem) var(--serif); letter-spacing:.1em; text-transform:uppercase; }
+.why dd { color:var(--mute); }
+
+#about { display:grid; grid-template-columns:.75fr 1fr; gap:clamp(28px,6vw,96px); align-items:center; }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,2vw,24px); align-items:start; }
+.duo figure:last-child { margin-top:clamp(28px,5vw,70px); }
+.duo .arch { aspect-ratio:3/4.4; }
+.duo figcaption { text-align:center; margin-top:.8rem; font:300 1.6rem/1.1 var(--serif); }
+.duo small { display:block; font:400 .7rem var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--mute); margin-top:.5em; }
+#about h3 { font-size:1.9rem; margin:2rem 0 .5rem; }
+#about p { max-width:34em; }
+.sig { font:400 3.2rem/1 var(--script); margin-top:1.6rem; }
+
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(16px,3vw,44px); margin:clamp(30px,5vw,60px) 0 0; counter-reset:s; padding:0; }
+.steps li { list-style:none; counter-increment:s; border-top:1px solid var(--rule); padding-top:1.1rem; }
+.steps li::before { content:counter(s); font:300 3.4rem/1 var(--serif); color:var(--mute); display:block; margin-bottom:.4rem; }
+.steps h3 { font-size:1.6rem; margin-bottom:.3rem; }
+.steps p { color:var(--mute); font-size:.95rem; }
+
+.finale { max-width:none; min-height:min(100svh,860px); display:grid; place-content:center; justify-items:center; text-align:center; background:var(--wine); color:#f4e7da; overflow:hidden; }
+.finale ul { display:flex; flex-wrap:wrap; justify-content:center; gap:.2em clamp(1rem,3vw,2.6rem); padding:0; margin-bottom:clamp(1rem,2.4vw,2rem); list-style:none; font:400 clamp(.72rem,1.2vw,.9rem) var(--sans); letter-spacing:.26em; text-transform:uppercase; color:rgba(244,231,218,.35); }
+.finale.in li { animation:lit .9s ease calc(var(--n) * .25s); }
+@keyframes lit { 40% { color:var(--gold); } }
+.finale h2 { font-size:clamp(3.2rem,9.4vw,8.5rem); line-height:.95; }
+.finale h2 em { color:var(--gold); }
+.finale .land { opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+.finale.in .land { opacity:1; transform:none; transition-delay:1.6s; }
+.finale.in p.land { transition-delay:1.85s; } .finale.in p.land + p { transition-delay:2.05s; }
+.finale p { margin-top:clamp(1.4rem,3vw,2rem); font-size:clamp(1.05rem,1.6vw,1.3rem); color:rgba(244,231,218,.75); }
+.magnet { position:relative; display:grid; place-items:center; width:clamp(8.5rem,13vw,11rem); aspect-ratio:1; border-radius:50%; background:var(--gold); color:var(--wine); text-decoration:none; box-shadow:0 20px 50px rgba(214,168,101,.35); transition:transform .35s cubic-bezier(.22,1,.36,1), background-color .3s; }
+.magnet::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--gold); opacity:0; pointer-events:none; }
+.finale.in .magnet::after { animation:ring 2.4s ease-out 2.4s infinite; }
+@keyframes ring { 0% { opacity:.8; transform:scale(1); } 70%,100% { opacity:0; transform:scale(1.5); } }
+.magnet span { display:block; font:500 clamp(1rem,1.5vw,1.25rem)/1.1 var(--sans); letter-spacing:.14em; text-transform:uppercase; transition:transform .35s cubic-bezier(.22,1,.36,1); }
+.magnet:hover, .magnet:focus-visible { background:#fff; }
+footer { text-align:center; padding:70px 20px 50px; border-top:1px solid var(--rule); }
+footer .logo { font-size:1.5rem; display:block; }
+footer p { margin-top:1.1rem; font:400 .76rem var(--sans); letter-spacing:.24em; text-transform:uppercase; color:var(--mute); }
+footer p a { margin:0 .8em; }
+
+@media (max-width:860px) {
+  nav a:not(.btn) { display:none; }
+  header .logo { font-size:.8rem; letter-spacing:.22em; }
+  #hero, #romance, #style, #about { grid-template-columns:1fr; }
+  #hero { padding-top:110px; text-align:center; }
+  #hero .row { justify-content:center; }
+  #hero .lede { margin-inline:auto; }
+  .cards { grid-template-columns:repeat(2,1fr); }
+  .stage { position:static; }
+  .steps { grid-template-columns:1fr; }
+  .why div { grid-template-columns:1fr; gap:4px; }
+  #romance li { flex-direction:column; gap:2px; } #romance li span { text-align:left; }
+  .arrows { display:none; }
+  #romance .arch { max-width:340px; margin:auto; width:100%; }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } .rise, .finale .land { opacity:1; transform:none; } #belief span { opacity:1; } .rail figure { transform:none; opacity:1; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<div class="curtain" aria-hidden="true"><i></i><i></i><b>ELEVATED<small>EVENTS</small></b></div>
+
+<header>
+  <a class="logo" href="#hero" aria-label="JM Elevated Events, top of page"><b>JM</b>ELEVATED EVENTS</a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#style">Style your moment</a><a href="#about">About</a>
+    <a class="btn" href="#inquire">Inquire</a>
+  </nav>
+</header>
+
+<main>
+<section id="hero">
+  <div>
+    <h1 class="rise">Designed with <em>intention.</em><br>Elevated to <em>perfection.</em></h1>
+    <p class="lede rise" style="--i:2">We create elevated event experiences with beautiful details, thoughtful design, and seamless execution.</p>
+    <div class="row rise" style="--i:3"><a class="btn" href="#inquire">Plan your event</a><a class="btn ghost" href="#work">See our work</a></div>
+    <p class="where rise" style="--i:4">By Jisselle &middot; NYC &amp; NJ</p>
+  </div>
+  <div class="trio">
+    <div class="arch rise" style="--i:3"><img src="media/proposal.jpg" alt="A proposal setup: a white arch reading Will you marry me, red balloon columns, candles and rose petals"></div>
+    <div class="arch rise" style="--i:1"><video src="media/drape.mp4" poster="media/drape-poster.jpg" muted loop playsinline autoplay aria-label="A cream drapery backdrop with layered swags"></video></div>
+    <div class="arch rise" style="--i:5"><img src="media/table-red.jpg" alt="A long candlelit dinner table dressed in burgundy linen"></div>
+  </div>
+</section>
+
+<section id="belief" aria-label="What we are here for"><p>We&rsquo;re here to turn dreams into reality and create moments that last.</p></section>
+
+<section id="services">
+  <h2 class="rise">What we <em>style</em></h2>
+  <p class="lede rise" style="--i:1">Book one piece or the whole room. Every setup is designed around your vision, your colours and your space.</p>
+  <ul class="cards">
+    <li class="rise"><div class="arch"><img src="media/mirror.jpg" loading="lazy" alt="A mirror seating chart draped in ivory fabric with white florals and candles"></div><h3>Full event styling</h3><p>The whole look, from the welcome sign to the last table.</p></li>
+    <li class="rise" style="--i:1"><div class="arch"><img src="media/fairy.jpg" loading="lazy" alt="A dusty blue and mauve balloon garland around an arched backdrop with a light-up number one"></div><h3>Balloon garlands</h3><p>Organic garlands and columns in your palette.</p></li>
+    <li class="rise" style="--i:2"><div class="arch"><img src="media/drape.jpg" loading="lazy" alt="A cream drapery backdrop with crossed swags pooling on the floor"></div><h3>Drapery backdrops</h3><p>Soft, layered fabric that frames the moment.</p></li>
+    <li class="rise" style="--i:3"><div class="arch"><img src="media/table-red2.jpg" loading="lazy" alt="Place settings with printed menus on a burgundy tablecloth"></div><h3>Dinner table styling</h3><p>Linens, menus, candles and place settings.</p></li>
+    <li class="rise"><div class="arch"><img src="media/green.jpg" loading="lazy" alt="A sage green balloon centerpiece with greenery above a gold-trimmed table setting"></div><h3>Centerpieces</h3><p>Balloon, floral and candle pieces for every table.</p></li>
+    <li class="rise" style="--i:1"><div class="arch"><img src="media/menu.jpg" loading="lazy" alt="A printed menu resting on a plate at a burgundy table"><span class="ph">Needs a room decor photo from Jisselle</span></div><h3>Romantic room decor</h3><p>Petals, candles and a room styled just for them.</p></li>
+    <li class="rise" style="--i:2"><div class="arch"><img src="media/bar.jpg" loading="lazy" alt="A white portable bar with the JM Elevated Events logo, set up outdoors"></div><h3>Bartending</h3><p>Our own branded bar, set up and served.</p></li>
+    <li class="rise more" style="--i:3"><h3>Something else in mind?</h3><a href="#inquire">Tell us about it</a></li>
+  </ul>
+</section>
+
+<section id="work">
+  <div><h2 class="rise">Moments we&rsquo;ve <em>made</em></h2>
+    <p class="arrows"><button type="button" aria-label="Previous event">&larr;</button> <button type="button" aria-label="Next event">&rarr;</button></p></div>
+  <div class="rail" tabindex="0" aria-label="Past events, scroll sideways">
+    <figure><div class="shot"><img src="media/proposal.jpg" loading="lazy" alt="Proposal setup with a Will you marry me arch, red balloons, candles and rose petals"></div><figcaption>Will you marry me<small>Proposal</small></figcaption></figure>
+    <figure><div class="shot"><img src="media/bib.jpg" loading="lazy" alt="Black and white balloon columns beside an arch reading A Black Bib Affair"></div><figcaption>A Black Bib Affair<small>Baby shower</small></figcaption></figure>
+    <figure><div class="shot"><img src="media/prom.jpg" loading="lazy" alt="A Prom 2026 arch with white florals and silver and white balloons on a front lawn"></div><figcaption>Prom 2026<small>Send-off</small></figcaption></figure>
+    <figure><div class="shot"><img src="media/fairy.jpg" loading="lazy" alt="Once upon a time fairy first birthday backdrop with dusty blue and mauve balloons"></div><figcaption>Once upon a time<small>First birthday</small></figcaption></figure>
+    <figure><div class="shot"><img src="media/ohbaby.jpg" loading="lazy" alt="A wooden arch with sage draping, greenery and an Oh Baby neon sign over a settee"></div><figcaption>Oh Baby<small>Baby shower</small></figcaption></figure>
+    <figure><div class="shot"><img src="media/bridal.jpg" loading="lazy" alt="White drapery hung between stone columns in a garden"></div><figcaption>In the garden<small>Bridal shower</small></figcaption></figure>
+    <figure><div class="shot"><video src="media/roses.mp4" poster="media/roses-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="White rose centerpieces on crystal stands over a black tablecloth"></video></div><figcaption>White roses, black linen<small>Dinner</small></figcaption></figure>
+    <figure><div class="shot"><img src="media/gold.jpg" loading="lazy" alt="A cream and gold balloon garland beside a gold fringe backdrop"></div><figcaption>Cream and gold<small>Celebration</small></figcaption></figure>
+  </div>
+</section>
+
+<section id="romance">
+  <div class="arch rise"><video src="media/candle.mp4" poster="media/candle-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="A candlelit dinner table in burgundy linen"></video><div class="glow"></div></div>
+  <div>
+    <h2 class="rise">Romantic room <em>decor</em></h2>
+    <p class="lede rise" style="--i:1">Make their special moment unforgettable with a beautifully styled room designed just for them.</p>
+    <ul>
+      <li class="rise" style="--i:2">Romantic room setups <span>Rose petals, candles and more</span></li>
+      <li class="rise" style="--i:3">Birthday surprises <span>Celebrate in style</span></li>
+      <li class="rise" style="--i:4">Anniversary experiences <span>Mark your love story</span></li>
+      <li class="rise" style="--i:5">Proposal experiences <span>Say it in the most special way</span></li>
+    </ul>
+    <a class="btn rise" style="--i:6" href="#inquire">Book a room setup</a>
+  </div>
+</section>
+
+<section id="style">
+  <div class="stage rise">
+    <svg viewBox="0 0 400 440" role="img" aria-labelledby="stage-t"><title id="stage-t">A preview of your backdrop</title>
+      <ellipse cx="200" cy="404" rx="170" ry="12" fill="#4f3a2e" opacity=".12"/>
+      <g id="g-drape"></g>
+      <path d="M110 400V170a90 90 0 0 1 180 0v230z" fill="#fffaf5" stroke="#d9c6b8"/>
+      <text id="sign" x="216" y="238" text-anchor="middle" font-family="Mrs Saint Delafield, cursive" font-size="35" fill="#4f3a2e"></text>
+      <g id="g-garland"></g><g id="g-florals"></g><g id="g-candles"></g>
+    </svg>
+  </div>
+  <div>
+    <h2 class="rise">Style your <em>moment</em></h2>
+    <p class="lede rise" style="--i:1">Play with a look before you inquire. Pick the occasion, a palette and the pieces you want, and watch the backdrop change. Your choices carry into the inquiry form.</p>
+    <fieldset><legend>The occasion</legend><div class="chips" id="c-event"></div></fieldset>
+    <fieldset><legend>Your palette</legend><div class="chips" id="c-pal"></div></fieldset>
+    <fieldset><legend>Add to the setup</legend><div class="chips" id="c-add"></div></fieldset>
+    <p id="look" aria-live="polite"></p>
+    <a class="btn" id="go-look" href="inquire.html">Inquire with this look</a>
+  </div>
+</section>
+
+<section id="why">
+  <h2 class="rise">Why <em>us</em></h2>
+  <dl class="why">
+    <div class="rise"><dt>Custom designs</dt><dd>Every event is uniquely designed to reflect your vision and style.</dd></div>
+    <div class="rise"><dt>Attention to detail</dt><dd>We focus on the little things that make the biggest impact.</dd></div>
+    <div class="rise"><dt>Quality &amp; style</dt><dd>We use high-quality materials and trendy designs to elevate every event.</dd></div>
+    <div class="rise"><dt>Personalized service</dt><dd>We take the time to understand your needs and make your experience seamless.</dd></div>
+    <div class="rise"><dt>Passion &amp; purpose</dt><dd>We truly love what we do and it shows in every detail.</dd></div>
+    <div class="rise"><dt>Memorable experiences</dt><dd>Our goal is to create beautiful moments that you and your guests will never forget.</dd></div>
+  </dl>
+</section>
+
+<section id="about">
+  <div class="duo">
+    <figure class="rise"><div class="arch"><img src="media/jisselle.jpg" loading="lazy" alt="Jisselle, founder of JM Elevated Events"></div><figcaption>Jisselle<small>Styling &amp; design</small></figcaption></figure>
+    <figure class="rise" style="--i:2"><div class="arch"><img src="media/mateo.jpg" loading="lazy" alt="Mateo of JM Elevated Events"></div><figcaption>Mateo<small>Behind the scenes</small></figcaption></figure>
+  </div>
+  <div>
+    <h2 class="rise">Who we <em>are</em></h2>
+    <p class="lede rise" style="--i:1">JM Elevated Events is a small business built on passion, creativity, and the belief that every detail has the power to create unforgettable moments.</p>
+    <h3 class="rise" style="--i:2">Our why</h3>
+    <p class="rise" style="--i:2">What started as a dream and a love for bringing ideas to life is now becoming our reality&mdash;with the unwavering support of each other and everyone who believes in what we do.</p>
+    <p class="rise" style="--i:3;margin-top:1em">My boyfriend&rsquo;s belief in me and my creativity gave me the confidence to chase this passion and turn it into something meaningful. Together, we&rsquo;re building more than a business&mdash;we&rsquo;re building a future.</p>
+    <h3 class="rise" style="--i:4">What drives us</h3>
+    <p class="rise" style="--i:4">We do what we do to make people feel, celebrate love, and bring visions to life&mdash;one unforgettable moment at a time.</p>
+    <p class="sig rise" style="--i:5">Jisselle</p>
+  </div>
+</section>
+
+<section id="inquire">
+  <h2 class="rise">Let&rsquo;s elevate <em>your</em> next celebration</h2>
+  <ol class="steps">
+    <li class="rise"><h3>Send an inquiry</h3><p>Tell us the date, the place and what you&rsquo;re dreaming of. Inspiration photos are welcome.</p></li>
+    <li class="rise" style="--i:1"><h3>We design it</h3><p>We come back to you with a look and a quote made for your event.</p></li>
+    <li class="rise" style="--i:2"><h3>Reserve your date</h3><p>A 50% deposit confirms your booking. Sending an inquiry does not hold the date.</p></li>
+  </ol>
+</section>
+</main>
+
+<section class="finale" aria-labelledby="finale-t">
+  <ul><li>Birthdays</li><li>Bridal showers</li><li>Baby showers</li><li>Proposals</li><li>Communions</li><li>Corporate</li></ul>
+  <h2 class="land" id="finale-t">Your moment <em>next?</em></h2>
+  <p class="land">Tell us what you&rsquo;re dreaming of. We&rsquo;ll take it from there.</p>
+  <p class="land"><a class="magnet" href="inquire.html"><span>Start<br>here &rarr;</span></a></p>
+</section>
+
+<footer>
+  <a class="logo" href="#hero"><b>JM</b>ELEVATED EVENTS</a>
+  <p>Event styling &middot; Draping &middot; Balloons &middot; Proposals &middot; Bartending</p>
+  <p>NYC &amp; NJ <a href="https://www.instagram.com/jm.elevatedevents/" target="_blank" rel="noopener">Instagram</a><a href="mailto:jm.elevatedevents@gmail.com">jm.elevatedevents@gmail.com</a></p>
+  <p>&copy; 2026 JM Elevated Events</p>
+</footer>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Opening: the satin parts once per visit; returning visitors and reduced-motion visitors skip it.
+const curtain = $('.curtain');
+if (calm || sessionStorage.seen) curtain.remove();
+else { sessionStorage.seen = 1; setTimeout(() => document.body.classList.add('open'), 1100); setTimeout(() => curtain.remove(), 3200); }
+const wait = curtain.isConnected ? 1500 : 0;      // hold the hero's own entrance until the satin is moving
+
+// Things rise in when they reach the screen. Motion plays on its own, it is not tied to scroll position.
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+setTimeout(() => $$('.rise').forEach(el => io.observe(el)), wait);
+new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe($('#hero'));
+
+// The belief line: split into words, light them in order when the line is on screen.
+const belief = $('#belief'), line = $('p', belief);
+line.innerHTML = line.textContent.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ');
+new IntersectionObserver(([e]) => e.isIntersecting && belief.classList.add('go'), { threshold: .6 }).observe(belief);
+
+// The page turns to candlelight while the romantic section holds the middle of the screen.
+new IntersectionObserver(([e]) => document.body.classList.toggle('dusk', e.isIntersecting), { rootMargin: '-45% 0px -45% 0px' }).observe($('#romance'));
+
+// Work rail: the card nearest the middle is the big one; arrows move one card.
+const rail = $('.rail'), shots = $$('figure', rail);
+const mid = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { root: rail, rootMargin: '0px -40% 0px -40%' });
+shots.forEach(f => mid.observe(f));
+$$('.arrows button').forEach((b, i) => b.addEventListener('click', () => rail.scrollBy({ left: (i ? 1 : -1) * (shots[0].offsetWidth + 30), behavior: calm ? 'auto' : 'smooth' })));
+
+// Closing: the occasions light up when the section arrives; on a mouse, the round button leans toward the pointer.
+const fin = $('.finale'), mag = $('.magnet'), magIn = $('span', mag);
+$$('li', fin).forEach((li, i) => li.style.setProperty('--n', i));
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { fin.classList.add('in'); o.disconnect(); } }, { threshold: .3 }).observe(fin);
+if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const lean = (x = 0, y = 0) => { mag.style.transform = x || y ? `translate(${x * .3}px,${y * .3}px)` : ''; magIn.style.transform = x || y ? `translate(${x * .12}px,${y * .12}px)` : ''; };
+  fin.addEventListener('mousemove', e => { const r = mag.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; Math.hypot(x, y) < 180 ? lean(x, y) : lean(); });
+  fin.addEventListener('mouseleave', () => lean());
+}
+
+// Style your moment. Choices live here; nothing is stored. They ride along in the link to inquire.html, which hands them to her Jotform as prefill values.
+const EVENTS = { 'Birthday': ['Happy', 'Birthday'], 'Bridal shower': ['Bride', 'to be'], 'Baby shower': ['Oh', 'Baby'], 'Proposal': ['Will you', 'marry me?'], 'Communion': ['God', 'bless'], 'Corporate': ['Welcome', ''] };
+const PALS = { 'Blush & cream': ['#e3b9aa', '#f8ebe1', '#b98572'], 'Burgundy & gold': ['#6d1a24', '#d8b26a', '#f1e4d6'], 'Sage & ivory': ['#9fb08f', '#f5f0e4', '#5f7354'], 'Dusty blue & mauve': ['#8fa3b8', '#c9a2ad', '#efe6e3'], 'Black & gold': ['#1d1a19', '#c9a45c', '#f3ece2'] };
+const ADDS = ['Balloon garland', 'Drapery', 'Florals', 'Candles'];
+const pick = { event: 'Birthday', pal: 'Blush & cream', adds: new Set(['Balloon garland', 'Florals']) };
+const FORM = 'inquire.html';   // our own page: it shows a note, then loads her Jotform with these values
+const JF_EVENT = { 'Birthday': 'Birthday Party', 'Bridal shower': 'Bridal Shower', 'Baby shower': 'Gender Reveal/ Baby Shower' };   // the rest match her form's wording already
+const JF_SERVICE = { 'Balloon garland': 'Balloon Garlands', 'Drapery': 'Drapery Backdrop' };                                   // florals and candles have no checkbox, they go in the palette box
+const formLink = () => { const on = ADDS.filter(a => pick.adds.has(a)), extra = on.filter(a => !JF_SERVICE[a]).map(a => a.toLowerCase());
+  return FORM + '?' + new URLSearchParams({ typeA: JF_EVENT[pick.event] || pick.event, q8_checkbox6: on.map(a => JF_SERVICE[a]).filter(Boolean).join(','), whatIs21: pick.pal + (extra.length ? ', with ' + extra.join(' and ') : '') }).toString().replace(/\+/g, '%20'); };   // Jotform reads + literally, it needs %20
+const look = () => [pick.event, pick.pal, ...ADDS.filter(a => pick.adds.has(a))].join(' \u00b7 ');
+console.assert(look() === 'Birthday \u00b7 Blush & cream \u00b7 Balloon garland \u00b7 Florals', 'default look', look());
+console.assert(formLink() === FORM + '?typeA=Birthday%20Party&q8_checkbox6=Balloon%20Garlands&whatIs21=Blush%20%26%20cream%2C%20with%20florals', 'default form link', formLink());
+
+// A fixed seed so the garland keeps its shape when only the colours change.
+const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+function garland() {
+  const r = seeded(7), b = [];
+  for (let i = 0; i < 36; i++) { const t = i / 35; let x, y;
+    if (t < .4) { const a = (100 + t / .4 * 80) * Math.PI / 180; x = 200 + 92 * Math.cos(a); y = 170 - 92 * Math.sin(a); }   // around the top of the arch
+    else { x = 98; y = 170 + (t - .4) / .6 * 222; }                                                                        // then down its left side
+    b.push([x + (r() - .5) * 34, y + (r() - .5) * 26, 9 + r() * r() * 20, i % 3]); }
+  for (let i = 0; i < 9; i++) b.push([286 + r() * 40, 352 + r() * 44, 8 + r() * 15, i % 3]);                               // a small cluster at the right foot
+  return b.sort((p, q) => q[2] - p[2]);
+}
+const BALLOONS = garland();
+console.assert(BALLOONS.length === 45 && BALLOONS.every(b => b[2] >= 8), 'garland shape');
+
+function draw(pop) {
+  const c = PALS[pick.pal], has = a => pick.adds.has(a), cls = pop ? ' class="pop"' : '';
+  const [a, b] = EVENTS[pick.event];
+  $('#sign').innerHTML = `<tspan x="216">${a}</tspan><tspan x="216" dy="40">${b}</tspan>`;
+  $('#g-garland').innerHTML = !has('Balloon garland') ? '' : BALLOONS.map(([x, y, s, k], i) =>
+    `<g${cls} style="--i:${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(1)}" fill="${c[k]}"/><ellipse cx="${(x - s * .35).toFixed(1)}" cy="${(y - s * .4).toFixed(1)}" rx="${(s * .22).toFixed(1)}" ry="${(s * .14).toFixed(1)}" fill="#fff" opacity=".55"/></g>`).join('');
+  $('#g-drape').innerHTML = !has('Drapery') ? '' :
+    `<g${cls} style="--i:0"><path d="M52 52Q200 190 348 52l12 300q-22 14-40 0l-8-220Q200 214 88 132l-8 220q-18 14-40 0z" fill="${c[1]}" stroke="#4f3a2e" stroke-opacity=".12"/><path d="M70 80Q200 200 330 80M62 110v230M338 110v230M76 120v224M324 120v224" fill="none" stroke="#4f3a2e" stroke-opacity=".13"/></g>`;
+  $('#g-florals').innerHTML = !has('Florals') ? '' : [[262, 96], [282, 116], [246, 84], [296, 140], [272, 132]].map(([x, y], i) =>
+    `<g${cls} style="--i:${i * 6}"><ellipse cx="${x + 12}" cy="${y + 8}" rx="11" ry="5" fill="#7c8f6a" transform="rotate(35 ${x + 12} ${y + 8})"/><circle cx="${x}" cy="${y}" r="12" fill="#fffaf5" stroke="${c[2]}" stroke-opacity=".5"/><circle cx="${x}" cy="${y}" r="6.5" fill="none" stroke="${c[2]}" stroke-opacity=".5"/><circle cx="${x}" cy="${y}" r="2.5" fill="${c[2]}" opacity=".6"/></g>`).join('');
+  $('#g-candles').innerHTML = !has('Candles') ? '' : [[218, 34], [238, 22], [200, 26]].map(([x, h], i) =>
+    `<g${cls} style="--i:${i * 8}"><rect x="${x}" y="${402 - h}" width="11" height="${h}" rx="2" fill="#fffaf5" stroke="#d9c6b8"/><ellipse class="flame" cx="${x + 5.5}" cy="${396 - h}" rx="3.2" ry="6.5" fill="#f2b45c"/></g>`).join('');
+  $('#look').textContent = 'Your look: ' + look();
+  $('#go-look').href = formLink();
+}
+const chips = (box, names, on, tap, swatch) => { box.innerHTML = names.map(n => `<button type="button">${swatch ? `<i>${PALS[n].map(h => `<b style="background:${h}"></b>`).join('')}</i>` : ''}${n.replace('&', '&amp;')}</button>`).join('');
+  const bs = $$('button', box), mark = () => bs.forEach((b, i) => b.setAttribute('aria-pressed', on(names[i])));
+  bs.forEach((b, i) => b.addEventListener('click', () => { tap(names[i]); mark(); draw(!calm); })); mark(); };
+chips($('#c-event'), Object.keys(EVENTS), n => pick.event === n, n => pick.event = n);
+chips($('#c-pal'), Object.keys(PALS), n => pick.pal === n, n => pick.pal = n, true);
+chips($('#c-add'), ADDS, n => pick.adds.has(n), n => pick.adds.has(n) ? pick.adds.delete(n) : pick.adds.add(n));
+draw(false);
+</script>
+</body>
+</html>

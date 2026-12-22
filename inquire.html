@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inquire | JM Elevated Events</title>
+<meta name="description" content="Send an inquiry to JM Elevated Events for event styling, balloons, draping, proposals and bartending in NYC and NJ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+/* same palette and type as index.html */
+* { box-sizing:border-box; margin:0; }
+body { font:300 18px/1.65 'Jost',system-ui,sans-serif; background:#f7f0e9; color:#4f3a2e; }
+a { color:inherit; }
+header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px clamp(20px,5vw,72px); }
+.logo { font:400 1.05rem 'Cormorant Garamond',Georgia,serif; letter-spacing:.34em; text-decoration:none; white-space:nowrap; }
+.logo b { font-weight:300; font-size:1.5em; letter-spacing:.02em; margin-right:.5em; }
+.back { font:400 .74rem 'Jost',sans-serif; letter-spacing:.18em; text-transform:uppercase; }
+main { max-width:860px; margin:auto; padding:clamp(24px,5vw,60px) clamp(16px,4vw,40px) 80px; }
+h1 { font:300 clamp(2.4rem,6vw,4rem)/1.08 'Cormorant Garamond',Georgia,serif; text-align:center; }
+h1 em { font:400 1.35em/.7 'Mrs Saint Delafield',cursive; padding:0 .08em; }
+.lede { text-align:center; color:#8d7464; margin:1rem auto 0; max-width:32em; }
+.note { display:flex; gap:16px; align-items:flex-start; margin-top:2rem; padding:18px 22px; background:#fffaf5; border:1px solid #d6a865; border-radius:12px; animation:drop .7s cubic-bezier(.2,.7,.2,1) .3s backwards; }
+.note b { font:400 1.35rem/1.2 'Cormorant Garamond',Georgia,serif; display:block; }
+.note span { color:#8d7464; font-size:.95rem; }
+.note i { flex:none; width:34px; height:34px; border-radius:50%; background:#d6a865; color:#2b0e13; display:grid; place-items:center; font-style:normal; }
+@keyframes drop { from { opacity:0; transform:translateY(-14px); } }
+.form { margin-top:2rem; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 30px 80px -40px rgba(79,58,46,.4); }
+iframe { display:block; width:100%; height:1900px; border:0; }
+@media (max-width:600px) { .logo { font-size:.8rem; letter-spacing:.22em; } }
+@media (prefers-reduced-motion:reduce) { .note { animation:none; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" aria-label="JM Elevated Events, home"><b>JM</b>ELEVATED EVENTS</a>
+  <a class="back" href="index.html">&larr; Back to the site</a>
+</header>
+<main>
+  <h1>Let&rsquo;s elevate <em>your</em> next celebration</h1>
+  <p class="lede">Tell us the date, the place and what you&rsquo;re dreaming of. A 50% deposit confirms your booking.</p>
+  <div class="note" id="note" role="status" hidden>
+    <i aria-hidden="true">&#10003;</i>
+    <p><b>We&rsquo;ve filled in your look.</b><span id="note-look"></span> Just complete the rest and send it over.</p>
+  </div>
+  <div class="form"><iframe id="jf" title="JM Elevated Events inquiry form"></iframe></div>
+</main>
+<script>
+// Only these three values are passed on to her Jotform; anything else in the address is dropped.
+const KEYS = ['typeA', 'q8_checkbox6', 'whatIs21'], q = new URLSearchParams(location.search), out = new URLSearchParams();
+KEYS.forEach(k => q.get(k) && out.set(k, q.get(k).slice(0, 200)));
+const pre = out.toString().replace(/\+/g, '%20');   // Jotform reads + literally, it needs %20
+const jf = document.getElementById('jf');
+jf.src = 'https://form.jotform.com/261295806795067' + (pre ? '?' + pre : '');
+if (pre) {
+  document.getElementById('note-look').textContent = ' ' + [out.get('typeA'), out.get('whatIs21')].filter(Boolean).join(', ') + '.';
+  document.getElementById('note').hidden = false;
+}
+// Jotform tells the page how tall the form is, so it never scrolls inside its own box.
+addEventListener('message', e => { if (e.origin.endsWith('.jotform.com') && typeof e.data === 'string') { const m = e.data.match(/^setHeight:(\d+)/); if (m) jf.style.height = m[1] + 'px'; } });
+</script>
+</body>
+</html>
