@@ -15,7 +15,7 @@
   --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif; --script:'Mrs Saint Delafield',cursive; }
 * { box-sizing:border-box; margin:0; }
 html { scroll-behavior:smooth; scroll-padding-top:72px; }
-body { font:300 18px/1.65 var(--sans); background:var(--bg); color:var(--fg); transition:background .9s ease, color .9s ease; overflow-x:hidden; }
+body { font:300 18px/1.65 var(--sans); background:var(--bg); color:var(--fg); transition:background .9s ease, color .9s ease; overflow-x:clip; }
 body.dusk { --bg:var(--wine); --fg:#f4e7da; --mute:#cfae9c; --rule:#5b2a2f; }
 img, video { display:block; width:100%; height:100%; object-fit:cover; }
 a { color:inherit; }
@@ -85,6 +85,7 @@ body:not(.past) header { --fg:#f7f0e9; --bg:var(--wine); color:var(--fg); }
 #belief .gold { color:#b0803a; }
 
 .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(18px,2.6vw,36px) clamp(12px,2vw,28px); margin-top:clamp(36px,5vw,64px); }
+.cards { padding:0; }
 .cards li { list-style:none; position:relative; }
 .cards .arch { aspect-ratio:3/4; }
 .cards img { transition:transform 1.2s cubic-bezier(.2,.7,.2,1); }
@@ -168,9 +169,15 @@ legend { font:400 .74rem var(--sans); letter-spacing:.24em; text-transform:upper
 /* wheel: script adds .wheel; the section is tall, the panel pins, and scrolling turns the ring through the six points. Without it the plain list above stays. */
 #why.wheel { height:420vh; max-width:none; padding-block:0; }
 .wheel .pin { position:sticky; top:0; height:100svh; display:grid; grid-template-rows:auto 1fr; gap:clamp(14px,2.5vh,28px); padding:84px 0 22px; max-width:1176px; margin:auto; }
-.wheel .panel { display:grid; grid-template-columns:1fr 1.15fr; min-height:0; border-radius:36px; overflow:hidden; background:var(--wine); color:#f7f0e9; }
+.wheel .panel { display:grid; grid-template-columns:1fr 1.15fr; min-height:0; height:min(100%,62vw); align-self:center; border-radius:36px; overflow:hidden; background:var(--wine); color:#f7f0e9; }
 .wheel .shots { display:block; position:relative; }
 .wheel .shots img { position:absolute; inset:0; opacity:0; transition:opacity .8s; }
+/* tall phone photos in a box that changes shape: aim each one at its subject */
+.wheel .shots img:nth-child(1) { object-position:50% 34%; }   /* the "Will you marry me" arch */
+.wheel .shots img:nth-child(2) { object-position:50% 38%; }   /* the menu card */
+.wheel .shots img:nth-child(3) { object-position:50% 30%; }   /* the crossed drape */
+.wheel .shots img:nth-child(4) { object-position:50% 42%; }   /* the sweetheart table */
+.wheel .shots img:nth-child(5) { object-position:50% 30%; }   /* the bridal drape sign */
 .wheel .dial { display:grid; place-items:center; padding:18px; min-height:0; }
 .wheel .why { position:relative; margin:0; border:0; width:min(100%,58vh); aspect-ratio:1; }
 .wheel .dial svg { display:block; position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); fill:none; stroke-width:.3; }
@@ -231,7 +238,8 @@ legend { font:400 .74rem var(--sans); letter-spacing:.24em; text-transform:upper
 footer { text-align:center; padding:70px 20px 50px; border-top:1px solid var(--rule); }
 footer .logo { font-size:1.5rem; display:block; }
 footer p { margin-top:1.1rem; font:400 .76rem var(--sans); letter-spacing:.24em; text-transform:uppercase; color:var(--mute); }
-footer p a { margin:0 .8em; }
+footer p a { margin:0 .8em; display:inline-block; }
+html { overflow-x:clip; }   /* nothing may make the page slide sideways */
 
 @media (max-width:860px) {
   nav a:not(.btn) { display:none; }
@@ -241,11 +249,25 @@ footer p a { margin:0 .8em; }
   .stage { position:static; }
   .steps { grid-template-columns:1fr; }
   .why div { grid-template-columns:1fr; gap:4px; }
-  .wheel .panel { grid-template-columns:1fr; grid-template-rows:34% 1fr; border-radius:26px; }
-  .wheel .why { width:min(100%,42svh); }
+
   #romance li { flex-direction:column; gap:2px; } #romance li span { text-align:left; }
   .arrows { display:none; }
   #romance .arch { max-width:340px; margin:auto; width:100%; }
+}
+@media (max-width:860px) {
+  /* the email was one unbreakable line wider than a phone, which let the whole page be dragged sideways */
+  footer p a { display:block; margin:.7em 0 0; letter-spacing:.12em; overflow-wrap:anywhere; }
+  footer .logo { font-size:1rem; }
+  /* builder: the preview stays pinned under the header so every tap shows its result */
+  #style { display:block; }
+  .stage { position:sticky; top:54px; z-index:5; margin-bottom:1.6rem; padding:8px; box-shadow:0 14px 30px -18px rgba(79,58,46,.5); }
+  .stage svg { height:34svh; width:auto; margin:auto; }
+}
+@media (max-width:600px) {
+  .wheel .panel { grid-template-columns:1fr; grid-template-rows:42% 1fr; border-radius:26px; height:100%; }
+  .wheel .why { width:min(100%,38svh); }
+  /* opening screen: headline and buttons only */
+  #hero .lede, #hero .where { display:none; }
 }
 @media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } .rise, .finale .land, #hero .copy > * { opacity:1; transform:none; } #belief span { opacity:1; } .rail figure { transform:none; opacity:1; } html { scroll-behavior:auto; } }
 </style>
