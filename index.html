@@ -35,17 +35,6 @@ section { padding:clamp(72px,11vw,150px) clamp(20px,5vw,72px); max-width:1320px;
 .rise { opacity:0; transform:translateY(34px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--i,0) * 110ms); }
 .in .rise, .rise.in { opacity:1; transform:none; }
 
-/* opening: two satin panels part once per visit */
-.curtain { position:fixed; inset:0; z-index:60; display:flex; pointer-events:none; }
-.curtain i { flex:1; transition:transform 1.8s cubic-bezier(.75,0,.2,1);
-  background:linear-gradient(180deg,rgba(79,58,46,.16),transparent 22%,transparent 80%,rgba(79,58,46,.2)),
-    repeating-linear-gradient(90deg,#e6d5c7 0,#fbf6f0 4.5%,#eaddd1 8%,#fffaf5 11%,#dfccbd 15%,#f6ede4 19%); }
-.curtain i + i { transform-origin:right; box-shadow:inset 14px 0 30px -12px rgba(79,58,46,.35); }
-.curtain b { position:absolute; inset:0; display:grid; place-content:center; text-align:center; font:300 clamp(1.6rem,5vw,3rem) var(--serif); letter-spacing:.42em; color:var(--ink); transition:opacity .6s; }
-.curtain b small { display:block; font:400 .32em var(--sans); letter-spacing:.7em; margin-top:.8em; }
-.open .curtain i:first-child { transform:translateX(-102%) skewX(5deg); }
-.open .curtain i + i { transform:translateX(102%) skewX(-5deg); }
-.open .curtain b { opacity:0; }
 
 header { position:fixed; inset:0 0 auto; z-index:40; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px clamp(20px,5vw,72px); transition:padding .4s, background .4s, box-shadow .4s; }
 .past header { padding-block:10px; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--rule); }
@@ -56,27 +45,56 @@ nav a { text-decoration:none; }
 nav a:not(.btn):hover { color:var(--mute); }
 nav .btn { padding:.7em 1.5em; }
 
-#hero { display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(24px,5vw,80px); align-items:center; min-height:100svh; padding-top:120px; padding-bottom:60px; }
 h1 { font-size:clamp(2.7rem,6.3vw,5.4rem); }
-#hero .lede { margin-top:2.2rem; }
-#hero .row { display:flex; flex-wrap:wrap; gap:14px; margin-top:2.2rem; }
-.trio { display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:clamp(8px,1.4vw,18px); align-items:end; }
+/* hero: the drapes film plays once, the words arrive as it lands, the candles keep glowing */
+#hero { position:relative; max-width:none; height:100svh; min-height:560px; padding:0 clamp(20px,5vw,72px); display:grid; place-items:center; text-align:center; overflow:hidden; background:var(--wine); color:#f7f0e9; }
+#hero video, #hero .still { position:absolute; inset:0; }
+#hero .still { opacity:0; transition:opacity 1s; }
+#hero.static .still { opacity:1; }
+#hero::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(43,14,19,.42), rgba(43,14,19,.68)); opacity:0; transition:opacity 1.6s; pointer-events:none; }
+#hero.words::after { opacity:1; }
+#hero .copy { position:relative; z-index:2; }
+#hero .copy > * { opacity:0; transform:translateY(26px); transition:opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--i,0) * 220ms); }
+#hero.words .copy > * { opacity:1; transform:none; }
+#hero h1 em { color:var(--gold); }
+#hero .lede { margin:2rem auto 0; color:rgba(247,240,233,.85); }
+#hero .row { display:flex; flex-wrap:wrap; gap:14px; margin-top:2.2rem; justify-content:center; }
+#hero .btn { --fg:#f7f0e9; --bg:var(--wine); }
+#hero .where { color:rgba(247,240,233,.7); }
+#hero .glow { z-index:1; }
+body:not(.past) header { --fg:#f7f0e9; --bg:var(--wine); color:var(--fg); }
+#trio { max-width:none; padding-bottom:0; overflow-x:clip; }   /* clip: arches fly in from off screen */
+.trio { max-width:756px; margin:auto; display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:clamp(8px,1.4vw,18px); align-items:end; }
 .trio .arch { aspect-ratio:9/17; box-shadow:0 30px 60px -30px rgba(79,58,46,.45); }
 .trio .arch:nth-child(2) { aspect-ratio:9/18; }
 .trio .arch:nth-child(odd) { margin-bottom:clamp(20px,4vw,60px); }
+/* entrance tied to scroll: --t runs 0 to 1 as the row comes up the screen (script). Sides swing in, the middle rises. */
+.trio .arch { opacity:calc(var(--t,1) * 2); will-change:transform; }
+.trio .arch:nth-child(1) { transform:translateX(calc((var(--t,1) - 1) * 60vw)) rotate(calc((var(--t,1) - 1) * 16deg)); }
+.trio .arch:nth-child(2) { transform:translateY(calc((1 - var(--t,1)) * 50vh)) scale(calc(.55 + var(--t,1) * .45)); }
+.trio .arch:nth-child(3) { transform:translateX(calc((1 - var(--t,1)) * 60vw)) rotate(calc((1 - var(--t,1)) * 16deg)); }
 .where { margin-top:2.4rem; font:400 .74rem var(--sans); letter-spacing:.3em; text-transform:uppercase; color:var(--mute); }
 
-/* the belief line lights word by word once it is on screen */
+/* the belief line pins for one screen of scroll while its words light in order */
 #belief { text-align:center; max-width:1000px; }
 #belief p { font:300 clamp(1.9rem,4.6vw,3.6rem)/1.2 var(--serif); }
-#belief span { opacity:.16; transition:opacity .7s ease; transition-delay:calc(var(--i) * 95ms); }
-#belief.go span { opacity:1; }
+#belief.pin { height:200vh; padding-block:0; }
+#belief.pin p { position:sticky; top:0; height:100svh; display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:0 .28em; }
+#belief span { opacity:.16; transition:opacity .45s ease; }
+#belief span.on { opacity:1; }
+#belief .gold { color:#b0803a; }
 
 .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(18px,2.6vw,36px) clamp(12px,2vw,28px); margin-top:clamp(36px,5vw,64px); }
 .cards li { list-style:none; position:relative; }
 .cards .arch { aspect-ratio:3/4; }
 .cards img { transition:transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .cards li:hover img { transform:scale(1.07); }
+/* cards come up one after another: a bigger lift than the page's usual rise, with the photo settling inside its arch */
+.cards .rise { transform:translateY(110px) scale(.9) rotate(calc(var(--tilt,1) * 3deg)); transform-origin:50% 100%; transition-duration:1.1s; transition-delay:calc(var(--i,0) * 170ms); }
+.cards .rise:nth-child(even) { --tilt:-1; }
+.cards .rise.in { transform:none; }
+.cards .rise:not(.in) img { transform:scale(1.3); }
+.cards img { transition-delay:inherit; }
 .cards h3 { font-size:1.55rem; margin-top:.9rem; }
 .cards p { font-size:.92rem; color:var(--mute); line-height:1.5; margin-top:.3rem; }
 .cards .more { display:grid; place-content:center; text-align:center; border:1px solid var(--rule); border-radius:999px 999px 0 0; padding:24px; gap:14px; }
@@ -89,6 +107,13 @@ h1 { font-size:clamp(2.7rem,6.3vw,5.4rem); }
 .arrows button:hover { background:var(--fg); color:var(--bg); }
 .rail { display:flex; gap:clamp(14px,2.5vw,34px); overflow-x:auto; scroll-snap-type:x mandatory; padding:clamp(30px,4vw,56px) max(20px,calc(50vw - 220px)); scrollbar-width:none; }
 .rail::-webkit-scrollbar { display:none; }
+/* nudge: the cards slide over and back twice when the rail first shows, and a hint sits under it until the first sideways scroll */
+.rail.peek figure { animation:peek 1.3s cubic-bezier(.45,0,.3,1) .4s 2; }
+@keyframes peek { 45% { translate:-90px 0; } }
+.hint { text-align:center; font:400 .78rem var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--mute); transition:opacity .6s; }
+.hint span { display:inline-block; margin-left:.5em; animation:point 1.4s ease-in-out infinite; }
+@keyframes point { 50% { transform:translateX(10px); } }
+.moved .hint { opacity:0; }
 .rail figure { flex:0 0 min(76vw,440px); scroll-snap-align:center; transform:scale(.9); opacity:.55; transition:transform .7s cubic-bezier(.2,.7,.2,1), opacity .7s; }
 .rail figure.on { transform:none; opacity:1; }
 .rail .shot { aspect-ratio:4/5; border-radius:6px; overflow:hidden; }
@@ -101,14 +126,26 @@ h1 { font-size:clamp(2.7rem,6.3vw,5.4rem); }
 #romance li { list-style:none; padding:.85em 0; border-bottom:1px solid var(--rule); font:300 1.5rem var(--serif); display:flex; justify-content:space-between; gap:16px; }
 #romance li span { font:300 .9rem/1.5 var(--sans); color:var(--mute); text-align:right; max-width:17em; }
 #romance .btn { margin-top:2.2rem; }
+/* pointing at a row swaps the arch to a photo of that kind of moment; rows without their own photo keep the candle clip */
+#romance .arch img { position:absolute; inset:0; opacity:0; transition:opacity .6s; }
+#romance .arch img.on { opacity:1; }
+#romance li { cursor:pointer; }
+#romance li.on { color:var(--gold); }
 .glow { position:absolute; inset:0; background:radial-gradient(60% 40% at 50% 70%,rgba(255,190,110,.28),transparent 70%); mix-blend-mode:screen; animation:flick 3.4s ease-in-out infinite; }
 @keyframes flick { 0%,100% { opacity:.55 } 40% { opacity:1 } 62% { opacity:.7 } }
 
 /* Style your moment */
 #style { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,80px); align-items:center; }
-.stage { background:linear-gradient(180deg,#fffaf5,var(--blush)); border-radius:12px; padding:clamp(10px,2vw,24px); position:sticky; top:90px; }
+.stage { background-color:color-mix(in srgb, var(--c1,#f8ebe1) 38%, #fffaf5); transition:background-color .8s ease; border-radius:12px; padding:clamp(10px,2vw,24px); position:sticky; top:90px; }
 .stage svg { display:block; width:100%; height:auto; }
-.stage svg * { transition:fill .6s ease; }
+.stage svg * { transition:fill .8s ease, stroke .8s ease, opacity .8s ease; }
+#g-garland { animation:sway 5s ease-in-out infinite alternate; }
+@keyframes sway { to { transform:translateY(-4px) } }
+#glow { opacity:0; }
+.lit #glow { opacity:1; }
+.write tspan { animation:write .7s ease backwards; }
+.write tspan + tspan { animation-delay:.18s; }
+@keyframes write { from { opacity:0; transform:translateY(8px) } }
 .pop { transform-box:fill-box; transform-origin:center; animation:pop .6s cubic-bezier(.3,1.5,.5,1) backwards; animation-delay:calc(var(--i) * 16ms); }
 @keyframes pop { from { transform:scale(0) } }
 .flame { transform-box:fill-box; transform-origin:50% 100%; animation:flame 1.3s ease-in-out infinite alternate; }
@@ -127,6 +164,23 @@ legend { font:400 .74rem var(--sans); letter-spacing:.24em; text-transform:upper
 .why div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:24px; align-items:baseline; padding:1.4em 0; border-bottom:1px solid var(--rule); }
 .why dt { font:400 clamp(1.25rem,2.4vw,1.9rem) var(--serif); letter-spacing:.1em; text-transform:uppercase; }
 .why dd { color:var(--mute); }
+.shots, .dial svg { display:none; }
+/* wheel: script adds .wheel; the section is tall, the panel pins, and scrolling turns the ring through the six points. Without it the plain list above stays. */
+#why.wheel { height:420vh; max-width:none; padding-block:0; }
+.wheel .pin { position:sticky; top:0; height:100svh; display:grid; grid-template-rows:auto 1fr; gap:clamp(14px,2.5vh,28px); padding:84px 0 22px; max-width:1176px; margin:auto; }
+.wheel .panel { display:grid; grid-template-columns:1fr 1.15fr; min-height:0; border-radius:36px; overflow:hidden; background:var(--wine); color:#f7f0e9; }
+.wheel .shots { display:block; position:relative; }
+.wheel .shots img { position:absolute; inset:0; opacity:0; transition:opacity .8s; }
+.wheel .dial { display:grid; place-items:center; padding:18px; min-height:0; }
+.wheel .why { position:relative; margin:0; border:0; width:min(100%,58vh); aspect-ratio:1; }
+.wheel .dial svg { display:block; position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); fill:none; stroke-width:.3; }
+.wheel .dial circle { stroke:rgba(247,240,233,.3); }
+.wheel .dial circle + circle { stroke:var(--gold); stroke-width:.8; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:var(--p,1); transition:stroke-dashoffset .7s ease; }
+.wheel .why div { position:absolute; inset:0; display:grid; grid-template-columns:1fr; place-content:center; gap:.5em; padding:13%; text-align:center; border:0; opacity:0; transform:translateY(14px); transition:opacity .5s, transform .5s; counter-increment:why; }
+.wheel .why div::before { content:counter(why, decimal-leading-zero); font:400 2.2rem/1 var(--script); color:var(--gold); }
+.wheel .why dt { font-size:clamp(1.2rem,2.6vh + .6vw,2rem); line-height:1.2; }
+.wheel .why dd { color:rgba(247,240,233,.8); font-size:clamp(.9rem,1.9vh,1.05rem); line-height:1.5; }
+.wheel .shots img.on, .wheel .why div.on { opacity:1; transform:none; }
 
 #about { display:grid; grid-template-columns:.75fr 1fr; gap:clamp(28px,6vw,96px); align-items:center; }
 .duo { display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,2vw,24px); align-items:start; }
@@ -136,6 +190,15 @@ legend { font:400 .74rem var(--sans); letter-spacing:.24em; text-transform:upper
 .duo small { display:block; font:400 .7rem var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--mute); margin-top:.5em; }
 #about h3 { font-size:1.9rem; margin:2rem 0 .5rem; }
 #about p { max-width:34em; }
+/* who we are: the two portraits drift in from either side and come into focus, the words sharpen in after them */
+#about { overflow-x:clip; }
+#about .rise { filter:blur(8px); transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1), filter 1s ease; transition-delay:calc(var(--i,0) * 130ms); }
+#about .rise.in { filter:none; }
+.duo .rise { transform:translateX(-70px) rotate(-4deg); }
+.duo .rise + .rise { transform:translateX(70px) rotate(4deg); }
+.duo .rise.in { transform:none; }
+.duo img { transition:transform 1.6s cubic-bezier(.2,.7,.2,1); }
+.duo .rise:not(.in) img { transform:scale(1.25); }
 .sig { font:400 3.2rem/1 var(--script); margin-top:1.6rem; }
 
 .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(16px,3vw,44px); margin:clamp(30px,5vw,60px) 0 0; counter-reset:s; padding:0; }
@@ -143,6 +206,11 @@ legend { font:400 .74rem var(--sans); letter-spacing:.24em; text-transform:upper
 .steps li::before { content:counter(s); font:300 3.4rem/1 var(--serif); color:var(--mute); display:block; margin-bottom:.4rem; }
 .steps h3 { font-size:1.6rem; margin-bottom:.3rem; }
 .steps p { color:var(--mute); font-size:.95rem; }
+/* one, two, three: each step lands a beat after the last and its number pops */
+.steps .rise { transform:translateY(46px) scale(.88); transition-duration:.6s; transition-delay:calc(var(--i,0) * 330ms); }
+.steps .rise.in { transform:none; }
+.steps .rise::before { transform:scale(0); transform-origin:0 100%; transition:transform .55s cubic-bezier(.3,1.7,.5,1), color .55s; transition-delay:calc(var(--i,0) * 330ms + 180ms); }
+.steps .rise.in::before { transform:none; color:#b0803a; }
 
 .finale { max-width:none; min-height:min(100svh,860px); display:grid; place-content:center; justify-items:center; text-align:center; background:var(--wine); color:#f4e7da; overflow:hidden; }
 .finale ul { display:flex; flex-wrap:wrap; justify-content:center; gap:.2em clamp(1rem,3vw,2.6rem); padding:0; margin-bottom:clamp(1rem,2.4vw,2rem); list-style:none; font:400 clamp(.72rem,1.2vw,.9rem) var(--sans); letter-spacing:.26em; text-transform:uppercase; color:rgba(244,231,218,.35); }
@@ -168,24 +236,21 @@ footer p a { margin:0 .8em; }
 @media (max-width:860px) {
   nav a:not(.btn) { display:none; }
   header .logo { font-size:.8rem; letter-spacing:.22em; }
-  #hero, #romance, #style, #about { grid-template-columns:1fr; }
-  #hero { padding-top:110px; text-align:center; }
-  #hero .row { justify-content:center; }
-  #hero .lede { margin-inline:auto; }
-  .cards { grid-template-columns:repeat(2,1fr); }
+  #romance, #style, #about { grid-template-columns:1fr; }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .stage { position:static; }
   .steps { grid-template-columns:1fr; }
   .why div { grid-template-columns:1fr; gap:4px; }
+  .wheel .panel { grid-template-columns:1fr; grid-template-rows:34% 1fr; border-radius:26px; }
+  .wheel .why { width:min(100%,42svh); }
   #romance li { flex-direction:column; gap:2px; } #romance li span { text-align:left; }
   .arrows { display:none; }
   #romance .arch { max-width:340px; margin:auto; width:100%; }
 }
-@media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } .rise, .finale .land { opacity:1; transform:none; } #belief span { opacity:1; } .rail figure { transform:none; opacity:1; } html { scroll-behavior:auto; } }
+@media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } .rise, .finale .land, #hero .copy > * { opacity:1; transform:none; } #belief span { opacity:1; } .rail figure { transform:none; opacity:1; } html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
-<div class="curtain" aria-hidden="true"><i></i><i></i><b>ELEVATED<small>EVENTS</small></b></div>
-
 <header>
   <a class="logo" href="#hero" aria-label="JM Elevated Events, top of page"><b>JM</b>ELEVATED EVENTS</a>
   <nav aria-label="Main">
@@ -196,20 +261,27 @@ footer p a { margin:0 .8em; }
 
 <main>
 <section id="hero">
-  <div>
-    <h1 class="rise">Designed with <em>intention.</em><br>Elevated to <em>perfection.</em></h1>
-    <p class="lede rise" style="--i:2">We create elevated event experiences with beautiful details, thoughtful design, and seamless execution.</p>
-    <div class="row rise" style="--i:3"><a class="btn" href="#inquire">Plan your event</a><a class="btn ghost" href="#work">See our work</a></div>
-    <p class="where rise" style="--i:4">By Jisselle &middot; NYC &amp; NJ</p>
-  </div>
-  <div class="trio">
-    <div class="arch rise" style="--i:3"><img src="media/proposal.jpg" alt="A proposal setup: a white arch reading Will you marry me, red balloon columns, candles and rose petals"></div>
-    <div class="arch rise" style="--i:1"><video src="media/drape.mp4" poster="media/drape-poster.jpg" muted loop playsinline autoplay aria-label="A cream drapery backdrop with layered swags"></video></div>
-    <div class="arch rise" style="--i:5"><img src="media/table-red.jpg" alt="A long candlelit dinner table dressed in burgundy linen"></div>
+  <video class="walk" muted playsinline preload="auto" aria-label="Ivory satin drapes part to reveal a long candlelit dinner table dressed in burgundy linen"></video>
+  <img class="still" alt="" aria-hidden="true">
+  <div class="glow"></div>
+  <div class="copy">
+    <h1>Designed with <em>intention.</em><br>Elevated to <em>perfection.</em></h1>
+    <p class="lede" style="--i:1">We create elevated event experiences with beautiful details, thoughtful design, and seamless execution.</p>
+    <div class="row" style="--i:2"><a class="btn" href="inquire.html">Plan your event</a><a class="btn ghost" href="#work">See our work</a></div>
+    <p class="where" style="--i:3">By Jisselle &middot; NYC &amp; NJ</p>
   </div>
 </section>
 
 <section id="belief" aria-label="What we are here for"><p>We&rsquo;re here to turn dreams into reality and create moments that last.</p></section>
+
+<section id="trio" aria-label="A proposal, a drapery backdrop and a candlelit table">
+  <div class="trio">
+    <div class="arch" style="--i:1"><img src="media/proposal.jpg" loading="lazy" alt="A proposal setup: a white arch reading Will you marry me, red balloon columns, candles and rose petals"></div>
+    <div class="arch"><video src="media/drape.mp4" poster="media/drape-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="A cream drapery backdrop with layered swags"></video></div>
+    <div class="arch" style="--i:2"><img src="media/table-red.jpg" loading="lazy" alt="A long candlelit dinner table dressed in burgundy linen"></div>
+  </div>
+</section>
+
 
 <section id="services">
   <h2 class="rise">What we <em>style</em></h2>
@@ -239,10 +311,11 @@ footer p a { margin:0 .8em; }
     <figure><div class="shot"><video src="media/roses.mp4" poster="media/roses-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="White rose centerpieces on crystal stands over a black tablecloth"></video></div><figcaption>White roses, black linen<small>Dinner</small></figcaption></figure>
     <figure><div class="shot"><img src="media/gold.jpg" loading="lazy" alt="A cream and gold balloon garland beside a gold fringe backdrop"></div><figcaption>Cream and gold<small>Celebration</small></figcaption></figure>
   </div>
+  <p class="hint" aria-hidden="true">Swipe for more <span>&rarr;</span></p>
 </section>
 
 <section id="romance">
-  <div class="arch rise"><video src="media/candle.mp4" poster="media/candle-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="A candlelit dinner table in burgundy linen"></video><div class="glow"></div></div>
+  <div class="arch rise"><video src="media/candle.mp4" poster="media/candle-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="A candlelit dinner table in burgundy linen"></video><img data-for="1" src="media/birthday-sign.jpg" loading="lazy" alt=""><img data-for="2" src="media/sweetheart.jpg" loading="lazy" alt=""><img data-for="3" src="media/proposal.jpg" loading="lazy" alt=""><div class="glow"></div></div>
   <div>
     <h2 class="rise">Romantic room <em>decor</em></h2>
     <p class="lede rise" style="--i:1">Make their special moment unforgettable with a beautifully styled room designed just for them.</p>
@@ -259,6 +332,8 @@ footer p a { margin:0 .8em; }
 <section id="style">
   <div class="stage rise">
     <svg viewBox="0 0 400 440" role="img" aria-labelledby="stage-t"><title id="stage-t">A preview of your backdrop</title>
+      <defs><radialGradient id="warm"><stop offset="0" stop-color="#f2b45c" stop-opacity=".55"/><stop offset="1" stop-color="#f2b45c" stop-opacity="0"/></radialGradient></defs>
+      <ellipse id="glow" cx="222" cy="372" rx="190" ry="120" fill="url(#warm)"/>
       <ellipse cx="200" cy="404" rx="170" ry="12" fill="#4f3a2e" opacity=".12"/>
       <g id="g-drape"></g>
       <path d="M110 400V170a90 90 0 0 1 180 0v230z" fill="#fffaf5" stroke="#d9c6b8"/>
@@ -278,15 +353,25 @@ footer p a { margin:0 .8em; }
 </section>
 
 <section id="why">
-  <h2 class="rise">Why <em>us</em></h2>
-  <dl class="why">
-    <div class="rise"><dt>Custom designs</dt><dd>Every event is uniquely designed to reflect your vision and style.</dd></div>
-    <div class="rise"><dt>Attention to detail</dt><dd>We focus on the little things that make the biggest impact.</dd></div>
-    <div class="rise"><dt>Quality &amp; style</dt><dd>We use high-quality materials and trendy designs to elevate every event.</dd></div>
-    <div class="rise"><dt>Personalized service</dt><dd>We take the time to understand your needs and make your experience seamless.</dd></div>
-    <div class="rise"><dt>Passion &amp; purpose</dt><dd>We truly love what we do and it shows in every detail.</dd></div>
-    <div class="rise"><dt>Memorable experiences</dt><dd>Our goal is to create beautiful moments that you and your guests will never forget.</dd></div>
-  </dl>
+  <div class="pin">
+    <h2 class="rise">Why <em>us</em></h2>
+    <div class="panel">
+      <div class="shots" aria-hidden="true">
+        <img src="media/proposal.jpg" loading="lazy" alt=""><img src="media/menu.jpg" loading="lazy" alt=""><img src="media/drape.jpg" loading="lazy" alt=""><img src="media/sweetheart.jpg" loading="lazy" alt=""><img src="media/bridal.jpg" loading="lazy" alt=""><img src="media/table-red2.jpg" loading="lazy" alt="">
+      </div>
+      <div class="dial">
+        <dl class="why">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="49" pathLength="1"/></svg>
+          <div><dt>Custom designs</dt><dd>Every event is uniquely designed to reflect your vision and style.</dd></div>
+          <div><dt>Attention to detail</dt><dd>We focus on the little things that make the biggest impact.</dd></div>
+          <div><dt>Quality &amp; style</dt><dd>We use high-quality materials and trendy designs to elevate every event.</dd></div>
+          <div><dt>Personalized service</dt><dd>We take the time to understand your needs and make your experience seamless.</dd></div>
+          <div><dt>Passion &amp; purpose</dt><dd>We truly love what we do and it shows in every detail.</dd></div>
+          <div><dt>Memorable experiences</dt><dd>Our goal is to create beautiful moments that you and your guests will never forget.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="about">
@@ -334,21 +419,52 @@ footer p a { margin:0 .8em; }
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Opening: the satin parts once per visit; returning visitors and reduced-motion visitors skip it.
-const curtain = $('.curtain');
-if (calm || sessionStorage.seen) curtain.remove();
-else { sessionStorage.seen = 1; setTimeout(() => document.body.classList.add('open'), 1100); setTimeout(() => curtain.remove(), 3200); }
-const wait = curtain.isConnected ? 1500 : 0;      // hold the hero's own entrance until the satin is moving
+// Opening film: plays once on load (upright cut on phones), words arrive as it lands. No clip, an error or reduced motion: show the last frame and the words straight away.
+const hero = $('#hero'), walk = $('.walk'), tall = matchMedia('(max-aspect-ratio: 4/5)').matches, cut = tall ? 'open-tall' : 'open';
+const words = () => hero.classList.add('words');
+const still = () => { $('.still').src = `media/${cut}-end.jpg`; hero.classList.add('static'); words(); };
+if (calm) still();
+else { walk.poster = `media/${cut}-start.jpg`; walk.src = `media/${cut}.mp4`;
+  walk.addEventListener('timeupdate', () => walk.duration - walk.currentTime < 1.2 && words());
+  walk.addEventListener('error', still);
+  walk.play().catch(still);
+  setTimeout(words, 8000); }   // slow connection: never leave the page without its headline
+
+// Three arches: fly into place as the row scrolls up, settled by the time it is a quarter from the top
+if (!calm) { const row = $('.trio'), fly = () => { const t = Math.min(1, Math.max(0, (innerHeight - row.getBoundingClientRect().top) / (innerHeight * .75)));
+    row.style.setProperty('--t', 1 - (1 - t) ** 3); };
+  addEventListener('scroll', fly, { passive: true }); fly(); }
+
+// Romance list: hover (or tap) a row to show its photo in the arch; leaving the list brings the candle clip back
+const rooms = $$('#romance li'), looks = $$('#romance .arch img');
+const show = n => { rooms.forEach((r, i) => r.classList.toggle('on', i === n)); looks.forEach(l => l.classList.toggle('on', +l.dataset.for === n)); };
+console.assert(looks.every(l => rooms[l.dataset.for]), 'romance photos match rows');
+rooms.forEach((r, i) => { r.addEventListener('pointerenter', e => e.pointerType === 'mouse' && show(i)); r.addEventListener('click', () => show(i)); });
+$('#romance ul').addEventListener('pointerleave', e => e.pointerType === 'mouse' && show(-1));
+
+// Why us wheel: scrolling through the tall section fills the ring and steps through the six points
+const why = $('#why'), whys = $$('.why div', why), pics = $$('.shots img', why);
+console.assert(whys.length === pics.length, 'one photo per why');
+if (!calm) { why.classList.add('wheel');
+  const turn = () => { const p = Math.min(1, Math.max(0, -why.getBoundingClientRect().top / (why.offsetHeight - innerHeight))), i = Math.min(whys.length - 1, Math.floor(p * whys.length));
+    why.style.setProperty('--p', 1 - (i + 1) / whys.length);
+    [whys, pics].forEach(set => set.forEach((el, n) => el.classList.toggle('on', n === i))); };
+  addEventListener('scroll', turn, { passive: true }); turn(); }
 
 // Things rise in when they reach the screen. Motion plays on its own, it is not tied to scroll position.
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-setTimeout(() => $$('.rise').forEach(el => io.observe(el)), wait);
-new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe($('#hero'));
+$$('.rise').forEach(el => io.observe(el));
+new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe(hero);
 
-// The belief line: split into words, light them in order when the line is on screen.
+// The belief line: split into words; while the section is pinned, scrolling lights them in order.
 const belief = $('#belief'), line = $('p', belief);
-line.innerHTML = line.textContent.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ');
-new IntersectionObserver(([e]) => e.isIntersecting && belief.classList.add('go'), { threshold: .6 }).observe(belief);
+line.innerHTML = line.textContent.split(' ').map(w => `<span${/^(dreams|reality|moments|that|last)/.test(w) ? ' class="gold"' : ''}>${w}</span>`).join(' ');
+const said = $$('span', line);
+console.assert(said.length === 12 && $$('.gold', line).length === 5, 'belief words');
+if (!calm) { belief.classList.add('pin');
+  const light = () => { const run = belief.offsetHeight - innerHeight, p = (innerHeight * .3 - belief.getBoundingClientRect().top) / (innerHeight * .3 + run * .8);   // done before it unpins
+    said.forEach((w, n) => w.classList.toggle('on', n < p * said.length)); };
+  addEventListener('scroll', light, { passive: true }); light(); }
 
 // The page turns to candlelight while the romantic section holds the middle of the screen.
 new IntersectionObserver(([e]) => document.body.classList.toggle('dusk', e.isIntersecting), { rootMargin: '-45% 0px -45% 0px' }).observe($('#romance'));
@@ -357,6 +473,8 @@ new IntersectionObserver(([e]) => document.body.classList.toggle('dusk', e.isInt
 const rail = $('.rail'), shots = $$('figure', rail);
 const mid = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { root: rail, rootMargin: '0px -40% 0px -40%' });
 shots.forEach(f => mid.observe(f));
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { rail.classList.add('peek'); o.disconnect(); } }, { threshold: .5 }).observe(rail);
+rail.addEventListener('scroll', () => $('#work').classList.add('moved'), { once: true });
 $$('.arrows button').forEach((b, i) => b.addEventListener('click', () => rail.scrollBy({ left: (i ? 1 : -1) * (shots[0].offsetWidth + 30), behavior: calm ? 'auto' : 'smooth' })));
 
 // Closing: the occasions light up when the section arrives; on a mouse, the round button leans toward the pointer.
@@ -397,28 +515,35 @@ function garland() {
 const BALLOONS = garland();
 console.assert(BALLOONS.length === 45 && BALLOONS.every(b => b[2] >= 8), 'garland shape');
 
-function draw(pop) {
-  const c = PALS[pick.pal], has = a => pick.adds.has(a), cls = pop ? ' class="pop"' : '';
-  const [a, b] = EVENTS[pick.event];
-  $('#sign').innerHTML = `<tspan x="216">${a}</tspan><tspan x="216" dy="40">${b}</tspan>`;
-  $('#g-garland').innerHTML = !has('Balloon garland') ? '' : BALLOONS.map(([x, y, s, k], i) =>
-    `<g${cls} style="--i:${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(1)}" fill="${c[k]}"/><ellipse cx="${(x - s * .35).toFixed(1)}" cy="${(y - s * .4).toFixed(1)}" rx="${(s * .22).toFixed(1)}" ry="${(s * .14).toFixed(1)}" fill="#fff" opacity=".55"/></g>`).join('');
-  $('#g-drape').innerHTML = !has('Drapery') ? '' :
-    `<g${cls} style="--i:0"><path d="M52 52Q200 190 348 52l12 300q-22 14-40 0l-8-220Q200 214 88 132l-8 220q-18 14-40 0z" fill="${c[1]}" stroke="#4f3a2e" stroke-opacity=".12"/><path d="M70 80Q200 200 330 80M62 110v230M338 110v230M76 120v224M324 120v224" fill="none" stroke="#4f3a2e" stroke-opacity=".13"/></g>`;
-  $('#g-florals').innerHTML = !has('Florals') ? '' : [[262, 96], [282, 116], [246, 84], [296, 140], [272, 132]].map(([x, y], i) =>
-    `<g${cls} style="--i:${i * 6}"><ellipse cx="${x + 12}" cy="${y + 8}" rx="11" ry="5" fill="#7c8f6a" transform="rotate(35 ${x + 12} ${y + 8})"/><circle cx="${x}" cy="${y}" r="12" fill="#fffaf5" stroke="${c[2]}" stroke-opacity=".5"/><circle cx="${x}" cy="${y}" r="6.5" fill="none" stroke="${c[2]}" stroke-opacity=".5"/><circle cx="${x}" cy="${y}" r="2.5" fill="${c[2]}" opacity=".6"/></g>`).join('');
-  $('#g-candles').innerHTML = !has('Candles') ? '' : [[218, 34], [238, 22], [200, 26]].map(([x, h], i) =>
-    `<g${cls} style="--i:${i * 8}"><rect x="${x}" y="${402 - h}" width="11" height="${h}" rx="2" fill="#fffaf5" stroke="#d9c6b8"/><ellipse class="flame" cx="${x + 5.5}" cy="${396 - h}" rx="3.2" ry="6.5" fill="#f2b45c"/></g>`).join('');
+const PIECES = {
+  'Balloon garland': ['#g-garland', () => BALLOONS.map(([x, y, s, k], i) =>
+    `<g class="pop" style="--i:${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(1)}" fill="var(--c${k})"/><ellipse cx="${(x - s * .35).toFixed(1)}" cy="${(y - s * .4).toFixed(1)}" rx="${(s * .22).toFixed(1)}" ry="${(s * .14).toFixed(1)}" fill="#fff" opacity=".55"/></g>`).join('')],
+  'Drapery': ['#g-drape', () =>
+    `<g class="pop" style="--i:0"><path d="M52 52Q200 190 348 52l12 300q-22 14-40 0l-8-220Q200 214 88 132l-8 220q-18 14-40 0z" fill="var(--c1)" stroke="#4f3a2e" stroke-opacity=".12"/><path d="M70 80Q200 200 330 80M62 110v230M338 110v230M76 120v224M324 120v224" fill="none" stroke="#4f3a2e" stroke-opacity=".13"/></g>`],
+  'Florals': ['#g-florals', () => [[262, 96], [282, 116], [246, 84], [296, 140], [272, 132]].map(([x, y], i) =>
+    `<g class="pop" style="--i:${i * 6}"><ellipse cx="${x + 12}" cy="${y + 8}" rx="11" ry="5" fill="#7c8f6a" transform="rotate(35 ${x + 12} ${y + 8})"/><circle cx="${x}" cy="${y}" r="12" fill="#fffaf5" stroke="var(--c2)" stroke-opacity=".5"/><circle cx="${x}" cy="${y}" r="6.5" fill="none" stroke="var(--c2)" stroke-opacity=".5"/><circle cx="${x}" cy="${y}" r="2.5" fill="var(--c2)" opacity=".6"/></g>`).join('')],
+  'Candles': ['#g-candles', () => [[218, 34], [238, 22], [200, 26]].map(([x, h], i) =>
+    `<g class="pop" style="--i:${i * 8}"><rect x="${x}" y="${402 - h}" width="11" height="${h}" rx="2" fill="#fffaf5" stroke="#d9c6b8"/><ellipse class="flame" cx="${x + 5.5}" cy="${396 - h}" rx="3.2" ry="6.5" fill="#f2b45c"/></g>`).join('')] };
+console.assert(ADDS.every(a => PIECES[a]), 'every add-on has a drawing');
+const stage = $('.stage'), sign = $('#sign'), shown = {};
+function draw() {
+  PALS[pick.pal].forEach((h, i) => stage.style.setProperty('--c' + i, h));   // one change here tints the stage, balloons, drape and flowers together
+  const words = EVENTS[pick.event].join('|');
+  if (shown.words !== words) { shown.words = words; const [a, b] = EVENTS[pick.event];
+    sign.innerHTML = `<tspan x="216">${a}</tspan><tspan x="216" dy="40">${b}</tspan>`;
+    sign.classList.remove('write'); sign.getBBox(); sign.classList.add('write'); }   // getBBox forces a reflow so the animation restarts
+  ADDS.forEach(a => { const on = pick.adds.has(a); if (shown[a] !== on) { shown[a] = on; $(PIECES[a][0]).innerHTML = on ? PIECES[a][1]() : ''; } });
+  stage.classList.toggle('lit', pick.adds.has('Candles'));
   $('#look').textContent = 'Your look: ' + look();
   $('#go-look').href = formLink();
 }
 const chips = (box, names, on, tap, swatch) => { box.innerHTML = names.map(n => `<button type="button">${swatch ? `<i>${PALS[n].map(h => `<b style="background:${h}"></b>`).join('')}</i>` : ''}${n.replace('&', '&amp;')}</button>`).join('');
   const bs = $$('button', box), mark = () => bs.forEach((b, i) => b.setAttribute('aria-pressed', on(names[i])));
-  bs.forEach((b, i) => b.addEventListener('click', () => { tap(names[i]); mark(); draw(!calm); })); mark(); };
+  bs.forEach((b, i) => b.addEventListener('click', () => { tap(names[i]); mark(); draw(); })); mark(); };
 chips($('#c-event'), Object.keys(EVENTS), n => pick.event === n, n => pick.event = n);
 chips($('#c-pal'), Object.keys(PALS), n => pick.pal === n, n => pick.pal = n, true);
 chips($('#c-add'), ADDS, n => pick.adds.has(n), n => pick.adds.has(n) ? pick.adds.delete(n) : pick.adds.add(n));
-draw(false);
+draw();
 </script>
 </body>
 </html>
