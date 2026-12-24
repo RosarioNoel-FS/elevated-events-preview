@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>JM Elevated Events | Event styling, balloons, draping and proposals in NYC &amp; NJ</title>
-<meta name="description" content="JM Elevated Events by Jisselle: event styling, balloon garlands, drapery backdrops, romantic room decor, proposals and bartending across NYC and NJ.">
+<meta name="description" content="JM Elevated Events by Jisselle &amp; Mateo: event styling, balloon garlands, drapery backdrops, room setups, proposals and bartending across NYC and NJ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
@@ -189,6 +189,14 @@ legend { font:400 .74rem var(--sans); letter-spacing:.24em; text-transform:upper
 .wheel .why dd { color:rgba(247,240,233,.8); font-size:clamp(.9rem,1.9vh,1.05rem); line-height:1.5; }
 .wheel .shots img.on, .wheel .why div.on { opacity:1; transform:none; }
 
+#reviews { text-align:center; }
+.quotes { display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2.4vw,32px); margin:clamp(30px,4vw,56px) 0; padding:clamp(22px,3.4vw,52px); background:var(--blush); border-radius:clamp(26px,3vw,44px); --mute:#735c4d; text-align:left; }
+.quotes figure { display:flex; flex-direction:column; padding:clamp(22px,3vw,40px); background:var(--cream); border-radius:clamp(18px,2vw,28px); }
+.quotes .stars { color:#b98a45; letter-spacing:.3em; font-size:1.05rem; }
+.quotes blockquote { font:300 clamp(1.25rem,1.9vw,1.6rem)/1.4 var(--serif); margin:1rem 0 1.6rem; }
+.quotes figcaption { margin-top:auto; font:400 .8rem var(--sans); letter-spacing:.2em; text-transform:uppercase; }
+.quotes small { display:block; margin-top:.4em; font-size:.7rem; color:var(--mute); }
+@media (max-width:860px) { .quotes { grid-template-columns:1fr; margin-inline:-12px; padding:14px 12px; } }
 #about { display:grid; grid-template-columns:.75fr 1fr; gap:clamp(28px,6vw,96px); align-items:center; }
 .duo { display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,2vw,24px); align-items:start; }
 .duo figure:last-child { margin-top:clamp(28px,5vw,70px); }
@@ -290,7 +298,7 @@ html { overflow-x:clip; }   /* nothing may make the page slide sideways */
     <h1>Designed with <em>intention.</em><br>Elevated to <em>perfection.</em></h1>
     <p class="lede" style="--i:1">We create elevated event experiences with beautiful details, thoughtful design, and seamless execution.</p>
     <div class="row" style="--i:2"><a class="btn" href="inquire.html">Plan your event</a><a class="btn ghost" href="#work">See our work</a></div>
-    <p class="where" style="--i:3">By Jisselle &middot; NYC &amp; NJ</p>
+    <p class="where" style="--i:3">By Jisselle &amp; Mateo &middot; NYC &amp; NJ</p>
   </div>
 </section>
 
@@ -314,7 +322,7 @@ html { overflow-x:clip; }   /* nothing may make the page slide sideways */
     <li class="rise" style="--i:2"><div class="arch"><img src="media/drape.jpg" loading="lazy" alt="A cream drapery backdrop with crossed swags pooling on the floor"></div><h3>Drapery backdrops</h3><p>Soft, layered fabric that frames the moment.</p></li>
     <li class="rise" style="--i:3"><div class="arch"><img src="media/table-red2.jpg" loading="lazy" alt="Place settings with printed menus on a burgundy tablecloth"></div><h3>Dinner table styling</h3><p>Linens, menus, candles and place settings.</p></li>
     <li class="rise"><div class="arch"><img src="media/green.jpg" loading="lazy" alt="A sage green balloon centerpiece with greenery above a gold-trimmed table setting"></div><h3>Centerpieces</h3><p>Balloon, floral and candle pieces for every table.</p></li>
-    <li class="rise" style="--i:1"><div class="arch"><img src="media/menu.jpg" loading="lazy" alt="A printed menu resting on a plate at a burgundy table"></div><h3>Romantic room decor</h3><p>Petals, candles and a room styled just for them.</p></li>
+    <li class="rise" style="--i:1"><div class="arch"><img src="media/menu.jpg" loading="lazy" alt="A printed menu resting on a plate at a burgundy table"></div><h3>Room setups</h3><p>We style the room for any occasion.</p></li>
     <li class="rise" style="--i:2"><div class="arch"><img src="media/bar.jpg" loading="lazy" alt="A white portable bar with the JM Elevated Events logo, set up outdoors"></div><h3>Bartending</h3><p>Our own branded bar, set up and served.</p></li>
     <li class="rise more" style="--i:3"><h3>Something else in mind?</h3><a href="#inquire">Tell us about it</a></li>
   </ul>
@@ -339,8 +347,8 @@ html { overflow-x:clip; }   /* nothing may make the page slide sideways */
 <section id="romance">
   <div class="arch rise"><video src="media/candle.mp4" poster="media/candle-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="A candlelit dinner table in burgundy linen"></video><img data-for="1" src="media/birthday-sign.jpg" loading="lazy" alt=""><img data-for="2" src="media/sweetheart.jpg" loading="lazy" alt=""><img data-for="3" src="media/proposal.jpg" loading="lazy" alt=""><div class="glow"></div></div>
   <div>
-    <h2 class="rise"><span>Romantic room <em>decor</em></span></h2>
-    <p class="lede rise" style="--i:1">Make their special moment unforgettable with a beautifully styled room designed just for them.</p>
+    <h2 class="rise"><span>Room <em>setups</em></span></h2>
+    <p class="lede rise" style="--i:1">We set up the room for any occasion, from a romantic night in to a birthday surprise, styled just for them.</p>
     <ul>
       <li class="rise" style="--i:2">Romantic room setups <span>Rose petals, candles and more</span></li>
       <li class="rise" style="--i:3">Birthday surprises <span>Celebrate in style</span></li>
@@ -396,6 +404,19 @@ html { overflow-x:clip; }   /* nothing may make the page slide sideways */
   </div>
 </section>
 
+<section id="reviews">
+  <h2 class="rise">Kind <em>words</em></h2>
+  <div class="quotes">
+    <figure class="rise" style="--i:1"><p class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <blockquote>They brought my vision to life beautifully, from perfecting the exact shades of colors I wanted to paying attention to even the smallest details. Everything felt thoughtfully curated and exceeded my expectations.</blockquote>
+      <figcaption>Yomna D.<small>Birthday party &middot; Google review</small></figcaption></figure>
+    <figure class="rise" style="--i:2"><p class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <blockquote>From the very beginning to the final touches, the level of professionalism, creativity, attention to detail, and dedication was absolutely unmatched. You can tell when someone genuinely loves what they do, and that passion shows in every single detail of their work.</blockquote>
+      <figcaption>Dana K.<small>Baby shower &amp; gender reveal &middot; Google review</small></figcaption></figure>
+  </div>
+  <a class="btn ghost rise" style="--i:3" href="https://www.google.com/maps/search/JM+Elevated+Events" target="_blank" rel="noopener">Read our reviews on Google</a>
+</section>
+
 <section id="about">
   <div class="duo">
     <figure class="rise"><div class="arch"><img src="media/jisselle.jpg" loading="lazy" alt="Jisselle, founder of JM Elevated Events"></div><figcaption>Jisselle<small>Styling &amp; design</small></figcaption></figure>
@@ -406,10 +427,10 @@ html { overflow-x:clip; }   /* nothing may make the page slide sideways */
     <p class="lede rise" style="--i:1">JM Elevated Events is a small business built on passion, creativity, and the belief that every detail has the power to create unforgettable moments.</p>
     <h3 class="rise" style="--i:2">Our why</h3>
     <p class="rise" style="--i:2">What started as a dream and a love for bringing ideas to life is now becoming our reality&mdash;with the unwavering support of each other and everyone who believes in what we do.</p>
-    <p class="rise" style="--i:3;margin-top:1em">My boyfriend&rsquo;s belief in me and my creativity gave me the confidence to chase this passion and turn it into something meaningful. Together, we&rsquo;re building more than a business&mdash;we&rsquo;re building a future.</p>
+    <p class="rise" style="--i:3;margin-top:1em">Our belief in each other gave us the confidence to chase this passion and turn it into something meaningful. Together, we&rsquo;re building more than a business&mdash;we&rsquo;re building a future.</p>
     <h3 class="rise" style="--i:4">What drives us</h3>
     <p class="rise" style="--i:4">We do what we do to make people feel, celebrate love, and bring visions to life&mdash;one unforgettable moment at a time.</p>
-    <p class="sig rise" style="--i:5">Jisselle</p>
+    <p class="sig rise" style="--i:5">Jisselle &amp; Mateo</p>
   </div>
 </section>
 
@@ -434,7 +455,7 @@ html { overflow-x:clip; }   /* nothing may make the page slide sideways */
   <a class="logo" href="#hero"><b>JM</b>ELEVATED EVENTS</a>
   <p>Event styling &middot; Draping &middot; Balloons &middot; Proposals &middot; Bartending</p>
   <p>NYC &amp; NJ <a href="https://www.instagram.com/jm.elevatedevents/" target="_blank" rel="noopener">Instagram</a><a href="mailto:jm.elevatedevents@gmail.com">jm.elevatedevents@gmail.com</a></p>
-  <p>&copy; 2026 JM Elevated Events</p>
+  <p>&copy; 2026 JM Elevated Events <a href="privacy.html">Privacy policy</a></p>
 </footer>
 
 <script>

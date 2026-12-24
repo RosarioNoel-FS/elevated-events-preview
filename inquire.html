@@ -29,8 +29,28 @@ h1 em { font:400 1.35em/.7 'Mrs Saint Delafield',cursive; padding:0 .08em; }
 @keyframes drop { from { opacity:0; transform:translateY(-14px); } }
 .form { margin-top:2rem; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 30px 80px -40px rgba(79,58,46,.4); }
 iframe { display:block; width:100%; height:1900px; border:0; }
+#steps { max-width:620px; margin:2.4rem auto 0; }
+.count { font:400 .74rem 'Jost',sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#8d7464; }
+.bar { height:3px; margin-top:.6rem; background:#ecdcd1; border-radius:3px; overflow:hidden; }
+.bar i { display:block; height:100%; background:#d6a865; transition:width .4s; }
+fieldset { border:0; padding:0; margin-top:2rem; min-width:0; animation:drop .45s cubic-bezier(.2,.7,.2,1); }
+legend { font:300 clamp(1.8rem,5vw,2.5rem)/1.15 'Cormorant Garamond',Georgia,serif; padding:0; }
+.hint { color:#8d7464; font-size:.95rem; margin-top:.3rem; }
+.chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:1.3rem; }
+.chips label { padding:.6em 1.15em; border:1px solid #d9c6b8; border-radius:99px; background:#fffaf5; cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
+.chips input { position:absolute; opacity:0; pointer-events:none; }
+.chips label:has(:checked) { background:#4f3a2e; border-color:#4f3a2e; color:#f7f0e9; }
+.chips label:has(:focus-visible), .field input:focus-visible, .field textarea:focus-visible, button:focus-visible { outline:2px solid #d6a865; outline-offset:2px; }
+.field { display:block; margin-top:1.2rem; font-size:.95rem; color:#8d7464; }
+.field input, .field textarea { display:block; width:100%; margin-top:.3rem; padding:.75em 1em; font:300 1rem 'Jost',sans-serif; color:#4f3a2e; background:#fffaf5; border:1px solid #d9c6b8; border-radius:12px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+.nav { display:flex; justify-content:space-between; align-items:center; margin-top:2.2rem; }
+button { font:400 .78rem 'Jost',sans-serif; letter-spacing:.18em; text-transform:uppercase; color:inherit; background:none; border:0; padding:1em 0; cursor:pointer; }
+button.btn { margin-left:auto; padding:1.05em 2.4em; background:#4f3a2e; color:#f7f0e9; border-radius:99px; }
+[hidden] { display:none !important; }
+@media (max-width:600px) { .two { grid-template-columns:1fr; } }
 @media (max-width:600px) { .logo { font-size:.8rem; letter-spacing:.22em; } }
-@media (prefers-reduced-motion:reduce) { .note { animation:none; } }
+@media (prefers-reduced-motion:reduce) { .note, fieldset { animation:none; } .bar i { transition:none; } }
 </style>
 </head>
 <body>
@@ -40,24 +60,89 @@ iframe { display:block; width:100%; height:1900px; border:0; }
 </header>
 <main>
   <h1>Let&rsquo;s elevate <em>your</em> next celebration</h1>
-  <p class="lede">Tell us the date, the place and what you&rsquo;re dreaming of. A 50% deposit confirms your booking.</p>
+  <p class="lede" id="lede">A few quick questions first, then you check everything and send it. A 50% deposit confirms your booking.</p>
   <div class="note" id="note" role="status" hidden>
     <i aria-hidden="true">&#10003;</i>
-    <p><b>We&rsquo;ve filled in your look.</b><span id="note-look"></span> Just complete the rest and send it over.</p>
+    <p><b id="note-b">We&rsquo;ve saved your look.</b><span id="note-look"></span></p>
   </div>
-  <div class="form"><iframe id="jf" title="JM Elevated Events inquiry form"></iframe></div>
+  <form id="steps" novalidate>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <fieldset><legend tabindex="-1">What are we celebrating?</legend>
+      <div class="chips" id="f-type"></div>
+      <label class="field" id="other-wrap" hidden>Tell us the occasion<input type="text" name="other" maxlength="80"></label>
+    </fieldset>
+    <fieldset hidden><legend tabindex="-1">What would you like from us?</legend><p class="hint">Pick as many as you like.</p>
+      <div class="chips" id="f-services"></div>
+    </fieldset>
+    <fieldset hidden><legend tabindex="-1">When and where?</legend>
+      <div class="two"><label class="field">Event date<input type="date" name="date"></label><label class="field">Start time<input type="time" name="time"></label></div>
+      <label class="field">Event location<input type="text" name="place" maxlength="200" placeholder="Venue, or city and state" autocomplete="off"></label>
+    </fieldset>
+    <fieldset hidden><legend tabindex="-1">What&rsquo;s your colour palette or theme?</legend>
+      <label class="field">Colours, theme or the feeling you&rsquo;re going for<textarea name="palette" rows="3" maxlength="200"></textarea></label>
+    </fieldset>
+    <fieldset hidden><legend tabindex="-1">How did you hear about us?</legend>
+      <div class="chips" id="f-heard"></div>
+    </fieldset>
+    <div class="nav"><button type="button" id="back">&larr; Back</button><button class="btn" id="next">Next</button></div>
+  </form>
+  <p class="lede" id="edit" hidden><button type="button" id="redo">&larr; Change my answers</button></p>
+  <div class="form" id="form" hidden><iframe id="jf" title="JM Elevated Events inquiry form"></iframe></div>
+  <p class="lede" style="font-size:.9rem">See how we handle your details in our <a href="privacy.html">privacy policy</a>.</p>
 </main>
 <script>
-// Only these three values are passed on to her Jotform; anything else in the address is dropped.
-const KEYS = ['typeA', 'q8_checkbox6', 'whatIs21'], q = new URLSearchParams(location.search), out = new URLSearchParams();
-KEYS.forEach(k => q.get(k) && out.set(k, q.get(k).slice(0, 200)));
-const pre = out.toString().replace(/\+/g, '%20');   // Jotform reads + literally, it needs %20
-const jf = document.getElementById('jf');
-jf.src = 'https://form.jotform.com/261295806795067' + (pre ? '?' + pre : '');
-if (pre) {
-  document.getElementById('note-look').textContent = ' ' + [out.get('typeA'), out.get('whatIs21')].filter(Boolean).join(', ') + '.';
-  document.getElementById('note').hidden = false;
-}
+const $ = id => document.getElementById(id), FORM = 'https://form.jotform.com/261295806795067';
+// Values are her Jotform's own option names, so the right boxes get ticked. A second entry is the wording shown here.
+const TYPES = ['Birthday Party', 'Bridal Shower', 'Communion', 'Corporate', 'Gender Reveal/ Baby Shower', 'Proposal', 'Other'];
+const SERVICES = ['Full Event Styling', 'Drapery Backdrop', 'Balloon Garlands', 'Dinner Table Styling', 'Centerpieces', ['Romantic Room Decor', 'Room Setups'], 'Bartending'];
+const HEARD = ['Instagram', 'Referral', 'Venue or vendor referral', 'Other'];
+const chips = (id, name, kind, list) => $(id).innerHTML = list.map(v => { const [val, text = val] = [].concat(v); return `<label><input type="${kind}" name="${name}" value="${val}">${text}</label>`; }).join('');
+chips('f-type', 'type', 'radio', TYPES); chips('f-services', 'services', 'checkbox', SERVICES); chips('f-heard', 'heard', 'radio', HEARD);
+
+// Name, email and phone are never asked here: answers travel in the form's address, and contact details should not.
+// shortcut: budget is left to the form because Jotform cannot prefill her options that contain a comma, add it as a step if she renames them.
+const link = d => { const p = new URLSearchParams(), add = (k, v) => v && p.set(k, String(v).slice(0, 200));
+  add('typeA', d.type === 'Other' ? d.other : d.type); add('q8_checkbox6', d.services.join(',')); add('whatIs21', d.palette); add('q7_textbox5', d.place);
+  if (/^\d{4}-\d\d-\d\d$/.test(d.date)) { const [y, m, day] = d.date.split('-'); add('q6_datetime4[month]', m); add('q6_datetime4[day]', day); add('q6_datetime4[year]', y); }
+  if (/^\d\d:\d\d/.test(d.time)) { const h = +d.time.slice(0, 2); add('q6_datetime4[timeInput]', String(h % 12 || 12).padStart(2, '0') + d.time.slice(2, 5)); add('q6_datetime4[ampm]', h < 12 ? 'AM' : 'PM'); }
+  add('howDid', d.heard);
+  const q = p.toString().replace(/\+/g, '%20');   // Jotform reads + literally, it needs %20
+  return FORM + (q ? '?' + q : ''); };
+console.assert(link({ type: 'Other', other: 'Sweet 16', services: ['Bartending', 'Centerpieces'], palette: '', place: 'Hoboken NJ', date: '2027-03-14', time: '18:30', heard: 'Referral' }) ===
+  FORM + '?typeA=Sweet%2016&q8_checkbox6=Bartending%2CCenterpieces&q7_textbox5=Hoboken%20NJ&q6_datetime4%5Bmonth%5D=03&q6_datetime4%5Bday%5D=14&q6_datetime4%5Byear%5D=2027&q6_datetime4%5BtimeInput%5D=06%3A30&q6_datetime4%5Bampm%5D=PM&howDid=Referral', 'form link');
+console.assert(link({ services: [], time: '00:05' }).endsWith('timeInput%5D=12%3A05&q6_datetime4%5Bampm%5D=AM'), 'midnight is 12 AM');
+
+const steps = $('steps'), sets = [...steps.querySelectorAll('fieldset')], jf = $('jf'), el = steps.elements;
+el.date.min = new Date(Date.now() - 864e5).toISOString().slice(0, 10);   // no past dates; a day of slack for time zones
+
+// "Inquire with this look" arrives with the occasion, services and palette already picked.
+const q = new URLSearchParams(location.search), seedType = (q.get('typeA') || '').slice(0, 80), seedServices = (q.get('q8_checkbox6') || '').split(',');
+if (seedType) { const known = TYPES.includes(seedType); el.type.value = known ? seedType : 'Other'; if (!known) el.other.value = seedType; }
+[...el.services].forEach(c => c.checked = seedServices.includes(c.value));
+el.palette.value = (q.get('whatIs21') || '').slice(0, 200);
+if (seedType || el.palette.value) { $('note-look').textContent = ' ' + [seedType, el.palette.value].filter(Boolean).join(', ') + '.'; $('note').hidden = false; }
+
+const otherBox = () => $('other-wrap').hidden = el.type.value !== 'Other';
+steps.addEventListener('change', otherBox); otherBox();
+
+let at = seedType && el.palette.value ? 2 : 0;   // with a look picked, start at "When and where?"
+const show = (focus) => { const done = at === sets.length;
+  sets.forEach((f, i) => f.hidden = i !== at);
+  steps.hidden = done; $('form').hidden = $('edit').hidden = !done;
+  $('lede').textContent = done ? 'Almost there. Add your name, contact details and inspiration photos, check the rest, then send.' : 'A few quick questions first, then you check everything and send it. A 50% deposit confirms your booking.';
+  if (done) { const d = Object.fromEntries(new FormData(steps)); d.services = new FormData(steps).getAll('services');
+    const src = link(d); if (jf.src !== src) jf.src = src;
+    $('note-b').textContent = 'We\u2019ve filled in your answers.'; $('note-look').textContent = ' Just complete the rest and send it over.'; $('note').hidden = false;
+    focus && $('redo').focus(); return; }
+  $('count').textContent = `Step ${at + 1} of ${sets.length}`; $('bar').style.width = (at + 1) / sets.length * 100 + '%';
+  $('back').hidden = at === 0; $('next').textContent = at === sets.length - 1 ? 'See my form' : 'Next';
+  focus && sets[at].querySelector('legend').focus(); };
+steps.addEventListener('submit', e => { e.preventDefault(); at++; show(true); scrollTo(0, 0); });   // Next, or Enter in a text box
+$('back').addEventListener('click', () => { at--; show(true); });
+$('redo').addEventListener('click', () => { at = 0; show(true); });
+show();
+
 // Jotform tells the page how tall the form is, so it never scrolls inside its own box.
 addEventListener('message', e => { if (e.origin.endsWith('.jotform.com') && typeof e.data === 'string') { const m = e.data.match(/^setHeight:(\d+)/); if (m) jf.style.height = m[1] + 'px'; } });
 </script>
